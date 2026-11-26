@@ -1,0 +1,5553 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+appsettings.Development.json
+appsettings.json
+Controllers/AuthController.cs
+Controllers/CategoriesController.cs
+Controllers/CheckoutController.cs
+Controllers/DashboardController.cs
+Controllers/ImagesController.cs
+Controllers/InventoryController.cs
+Controllers/MovementsController.cs
+Controllers/PaymentFormsController.cs
+Controllers/ProductsController.cs
+Controllers/ProductTaxesController.cs
+Controllers/ProvidersController.cs
+Controllers/RolesController.cs
+Controllers/SalesController.cs
+Controllers/ShippingMethodsController.cs
+Controllers/SupplierOrdersController.cs
+Controllers/UserAddressesController.cs
+Controllers/UsersController.cs
+DTOs/Auth/AuthResponseDTO.cs
+DTOs/Auth/LoginRequestDTO.cs
+DTOs/Auth/RegisterRequestDTO.cs
+DTOs/Categories/CategoryCreateDTO.cs
+DTOs/Categories/CategoryResponseDTO.cs
+DTOs/Categories/CategoryUpdateDTO.cs
+DTOs/Checkout/CheckoutRequestDTO.cs
+DTOs/Dashboard/DashboardStatsDTO.cs
+DTOs/Inventory/SuggestedOrderItemDTO.cs
+DTOs/Movements/MovementCreateDTO.cs
+DTOs/Movements/MovementDetailCreateDTO.cs
+DTOs/Movements/MovementDetailResponseDTO.cs
+DTOs/Movements/MovementResponseDTO.cs
+DTOs/Movements/MyOrderResponseDTO.cs
+DTOs/PaymentForms/PaymentFormCreateDTO.cs
+DTOs/PaymentForms/PaymentFormResponseDTO.cs
+DTOs/Products/ProductCreateDTO.cs
+DTOs/Products/ProductFilterDTO.cs
+DTOs/Products/ProductResponseDTO.cs
+DTOs/Products/ProductUpdateDTO.cs
+DTOs/ProductTaxes/ProductTaxCreateDTO.cs
+DTOs/ProductTaxes/ProductTaxResponseDTO.cs
+DTOs/ProductTaxes/ProductTaxUpdateDTO.cs
+DTOs/Providers/ProviderCreateDTO.cs
+DTOs/Providers/ProviderResponseDTO.cs
+DTOs/Providers/ProviderUpdateDTO.cs
+DTOs/Roles/RoleCreateDTO.cs
+DTOs/Roles/RoleResponseDTO.cs
+DTOs/Sales/EcommerceOrderCreateDTO.cs
+DTOs/Sales/SaleCreateDTO.cs
+DTOs/Sales/SaleDetailCreateDTO.cs
+DTOs/ShippingMethods/ShippingMethodCreateDTO.cs
+DTOs/ShippingMethods/ShippingMethodResponseDTO.cs
+DTOs/ShippingMethods/ShippingMethodUpdateDTO.cs
+DTOs/SupplierOrders/SupplierOrderCreateDTO.cs
+DTOs/SupplierOrders/SupplierOrderDetailCreateDTO.cs
+DTOs/UserAddresses/UserAddressCreateDTO.cs
+DTOs/UserAddresses/UserAddressResponseDTO.cs
+DTOs/UserAddresses/UserAddressUpdateDTO.cs
+DTOs/Users/UserCreateDTO.cs
+DTOs/Users/UserResponseDTO.cs
+DTOs/Users/UserUpdateDTO.cs
+Helpers/PagedResponse.cs
+Middlewares/ExceptionMiddleware.cs
+Models/BusinessManagementNitroContext.cs
+Models/Movement.cs
+Models/MovementAddressDetail.cs
+Models/MovementDetail.cs
+Models/PaymentForm.cs
+Models/Product.cs
+Models/ProductCategory.cs
+Models/ProductTax.cs
+Models/Rol.cs
+Models/ShippingMethod.cs
+Models/Supplier.cs
+Models/SupplierOrder.cs
+Models/SupplierOrderDetail.cs
+Models/User.cs
+Models/UserAddress.cs
+NitroLiquor.API.csproj
+NitroLiquor.API.http
+NitroLiquor.API.slnx
+Profiles/MappingProfile.cs
+Program.cs
+Properties/launchSettings.json
+Services/AuthService.cs
+Services/CategoryService.cs
+Services/CheckoutService.cs
+Services/DashboardService.cs
+Services/IAuthService.cs
+Services/ICategoryService.cs
+Services/IDashboardService.cs
+Services/IImageService.cs
+Services/IInventoryService.cs
+Services/ImageService.cs
+Services/IMovementService.cs
+Services/InventoryService.cs
+Services/IPaymentFormService.cs
+Services/IProductService.cs
+Services/IProductTaxService.cs
+Services/IProviderService.cs
+Services/IRoleService.cs
+Services/ISaleService.cs
+Services/ISupplierOrderService.cs
+Services/IUserAddressService.cs
+Services/IUserService.cs
+Services/MovementService.cs
+Services/PaymentFormService.cs
+Services/ProductService.cs
+Services/ProductTaxService.cs
+Services/ProviderService.cs
+Services/RoleService.cs
+Services/SaleService.cs
+Services/ShippingMethodService.cs
+Services/SupplierOrderService.cs
+Services/UserAddressService.cs
+Services/UserService.cs
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+## Ignore Visual Studio temporary files, build results, and
+## files generated by popular Visual Studio add-ons.
+##
+## Get latest from `dotnet new gitignore`
+
+# dotenv files
+.env
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono auto generated files
+mono_crash.*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017 cache/options directory
+.vs/
+# Uncomment if you have tasks that create the project's static files in wwwroot
+#wwwroot/
+
+# Visual Studio 2017 auto generated files
+Generated\ Files/
+
+# MSTest test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Build Results of an ATL Project
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+
+# Benchmark Results
+BenchmarkDotNet.Artifacts/
+
+# .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Tye
+.tye/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# StyleCop
+StyleCopReport.xml
+
+# Files built by Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+# but not Directory.Build.rsp, as it configures directory-level build defaults
+!Directory.Build.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Chutzpah Test files
+_Chutzpah*
+
+# Visual C++ cache files
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Visual Studio Trace Files
+*.e2e
+
+# TFS 2012 Local Workspace
+$tf/
+
+# Guidance Automation Toolkit
+*.gpState
+
+# ReSharper is a .NET coding add-in
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# TeamCity is a build add-in
+_TeamCity*
+
+# DotCover is a Code Coverage Tool
+*.dotCover
+
+# AxoCover is a Code Coverage Tool
+.axoCover/*
+!.axoCover/settings.json
+
+# Coverlet is a free, cross platform Code Coverage Tool
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Visual Studio code coverage results
+*.coverage
+*.coveragexml
+
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+
+# Web workbench (sass)
+.sass-cache/
+
+# Installshield output folder
+[Ee]xpress/
+
+# DocProject is a documentation generator add-in
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+
+# Click-Once directory
+publish/
+
+# Publish Web Output
+*.[Pp]ublish.xml
+*.azurePubxml
+# Note: Comment the next line if you want to checkin your web deploy settings,
+# but database connection strings (with potential passwords) will be unencrypted
+*.pubxml
+*.publishproj
+
+# Microsoft Azure Web App publish settings. Comment the next line if you want to
+# checkin your Azure Web App publish settings, but sensitive information contained
+# in these scripts will be unencrypted
+PublishScripts/
+
+# NuGet Packages
+*.nupkg
+# NuGet Symbol Packages
+*.snupkg
+# The packages folder can be ignored because of Package Restore
+**/[Pp]ackages/*
+# except build/, which is used as an MSBuild target.
+!**/[Pp]ackages/build/
+# Uncomment if necessary however generally it will be regenerated when needed
+#!**/[Pp]ackages/repositories.config
+# NuGet v3's project.json files produces more ignorable files
+*.nuget.props
+*.nuget.targets
+
+# Microsoft Azure Build Output
+csx/
+*.build.csdef
+
+# Microsoft Azure Emulator
+ecf/
+rcf/
+
+# Windows Store app package directories and files
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+
+# Visual Studio cache files
+# files ending in .cache can be ignored
+*.[Cc]ache
+# but keep track of directories ending in .cache
+!?*.[Cc]ache/
+
+# Others
+ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+
+# Including strong name files can present a security risk
+# (https://github.com/github/gitignore/pull/2483#issue-259490424)
+#*.snk
+
+# Since there are multiple workflows, uncomment next line to ignore bower_components
+# (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
+#bower_components/
+
+# RIA/Silverlight projects
+Generated_Code/
+
+# Backup & report files from converting an old project file
+# to a newer Visual Studio version. Backup files are not needed,
+# because we have git ;-)
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+*.rptproj.bak
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Business Intelligence projects
+*.rdl.data
+*.bim.layout
+*.bim_*.settings
+*.rptproj.rsuser
+*- [Bb]ackup.rdl
+*- [Bb]ackup ([0-9]).rdl
+*- [Bb]ackup ([0-9][0-9]).rdl
+
+# Microsoft Fakes
+FakesAssemblies/
+
+# GhostDoc plugin setting file
+*.GhostDoc.xml
+
+# Node.js Tools for Visual Studio
+.ntvs_analysis.dat
+node_modules/
+
+# Visual Studio 6 build log
+*.plg
+
+# Visual Studio 6 workspace options file
+*.opt
+
+# Visual Studio 6 auto-generated workspace file (contains which files were open etc.)
+*.vbw
+
+# Visual Studio 6 auto-generated project file (contains which files were open etc.)
+*.vbp
+
+# Visual Studio 6 workspace and project file (working project files containing files to include in project)
+*.dsw
+*.dsp
+
+# Visual Studio 6 technical files
+*.ncb
+*.aps
+
+# Visual Studio LightSwitch build output
+**/*.HTMLClient/GeneratedArtifacts
+**/*.DesktopClient/GeneratedArtifacts
+**/*.DesktopClient/ModelManifest.xml
+**/*.Server/GeneratedArtifacts
+**/*.Server/ModelManifest.xml
+_Pvt_Extensions
+
+# Paket dependency manager
+.paket/paket.exe
+paket-files/
+
+# FAKE - F# Make
+.fake/
+
+# CodeRush personal settings
+.cr/personal
+
+# Python Tools for Visual Studio (PTVS)
+__pycache__/
+*.pyc
+
+# Cake - Uncomment if you are using it
+# tools/**
+# !tools/packages.config
+
+# Tabs Studio
+*.tss
+
+# Telerik's JustMock configuration file
+*.jmconfig
+
+# BizTalk build output
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+
+# OpenCover UI analysis results
+OpenCover/
+
+# Azure Stream Analytics local run output
+ASALocalRun/
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# NVidia Nsight GPU debugger configuration file
+*.nvuser
+
+# MFractors (Xamarin productivity tool) working folder
+.mfractor/
+
+# Local History for Visual Studio
+.localhistory/
+
+# Visual Studio History (VSHistory) files
+.vshistory/
+
+# BeatPulse healthcheck temp database
+healthchecksdb
+
+# Backup folder for Package Reference Convert tool in Visual Studio 2017
+MigrationBackup/
+
+# Ionide (cross platform F# VS Code tools) working folder
+.ionide/
+
+# Fody - auto-generated XML schema
+FodyWeavers.xsd
+
+# VS Code files for those working on multiple tools
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Local History for Visual Studio Code
+.history/
+
+# Windows Installer files from build outputs
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# JetBrains Rider
+*.sln.iml
+.idea/
+
+##
+## Visual studio for Mac
+##
+
+
+# globs
+Makefile.in
+*.userprefs
+*.usertasks
+config.make
+config.status
+aclocal.m4
+install-sh
+autom4te.cache/
+*.tar.gz
+tarballs/
+test-results/
+
+# content below from: https://github.com/github/gitignore/blob/main/Global/macOS.gitignore
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon must end with two \r
+Icon
+
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# content below from: https://github.com/github/gitignore/blob/main/Global/Windows.gitignore
+# Windows thumbnail cache files
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+
+# Dump file
+*.stackdump
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+# Vim temporary swap files
+*.swp
+</file>
+
+<file path="appsettings.Development.json">
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+</file>
+
+<file path="appsettings.json">
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=DESKTOP-KMODM9U\\SQLEXPRESS;Database=BusinessManagementNitro;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "Jwt": {
+    "Key": "NitroLiquorStore_SuperSecretKey_2026_SecureAlgorithm!",
+    "Issuer": "NitroLiquorAPI",
+    "Audience": "NitroLiquorFrontend"
+  },
+  "Cloudinary": {
+    "CloudName": "j6xserwk",
+    "ApiKey": "593443291571576",
+    "ApiSecret": "epno0nHeYIswLqWXVH53ETvNCrw"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+</file>
+
+<file path="Controllers/AuthController.cs">
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Auth;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Services;
+using Microsoft.EntityFrameworkCore;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AuthController : ControllerBase
+    {
+        private readonly IAuthService _authService;
+
+        public AuthController(IAuthService authService)
+        {
+            _authService = authService;
+        }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterRequestDTO dto)
+        {
+            try
+            {
+                await _authService.RegisterAsync(dto);
+                return Ok(new { Message = "Cuenta creada exitosamente." });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginRequestDTO request)
+        {
+            var response = await _authService.LoginAsync(request);
+
+            if (!response.Success)
+                return Unauthorized(response); // Retorna 401 si falla
+
+            return Ok(response); // Retorna 200 y el Token si pasa
+        }
+
+        [HttpPost("seed-admin")]
+        public async Task<IActionResult> SeedAdmin([FromServices] BusinessManagementNitroContext context)
+        {
+            // 1. Verificamos si ya existe el rol, si no, lo creamos
+            var rol = await context.Rols.FirstOrDefaultAsync(r => r.Code == "ADMIN");
+            if (rol == null)
+            {
+                rol = new Rol { Code = "ADMIN", Description = "Administrador del Sistema" };
+                context.Rols.Add(rol);
+                await context.SaveChangesAsync();
+            }
+
+            // 2. Evitamos duplicados
+            if (await context.Users.AnyAsync(u => u.Username == "admin"))
+                return BadRequest("El usuario administrador ya existe.");
+
+            // 3. Creamos tu usuario con la contraseña encriptada por BCrypt
+            var user = new User
+            {
+                Document = "1000000000",
+                Name = "Dilan",
+                LastName = "Alzate",
+                Username = "admin",
+                Email = "admin@nitroliquor.com",
+                Password = BCrypt.Net.BCrypt.HashPassword("Admin123!"),
+                RolId = rol.Id,
+                Status = 1
+            };
+
+            context.Users.Add(user);
+            await context.SaveChangesAsync();
+
+            return Ok(new { Message = "Usuario administrador creado con éxito.", Username = "admin", Password = "Admin123!" });
+        }
+    }
+}
+</file>
+
+<file path="Controllers/CategoriesController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Categories;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(Roles = "ADMIN")]
+    public class CategoriesController : ControllerBase
+    {
+        private readonly ICategoryService _categoryService;
+
+        public CategoriesController(ICategoryService categoryService)
+        {
+            _categoryService = categoryService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetCategories()
+        {
+            var categories = await _categoryService.GetAllCategoriesAsync();
+            return Ok(categories);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetCategory(int id)
+        {
+            var category = await _categoryService.GetCategoryByIdAsync(id);
+            if (category == null) return NotFound(new { Message = "Categoría no encontrada" });
+            return Ok(category);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateCategory([FromBody] CategoryCreateDTO dto)
+        {
+            var createdCategory = await _categoryService.CreateCategoryAsync(dto);
+            return CreatedAtAction(nameof(GetCategory), new { id = createdCategory.Id }, createdCategory);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateCategory(int id, [FromBody] CategoryUpdateDTO dto)
+        {
+            if (id != dto.Id) return BadRequest(new { Message = "El ID de la ruta no coincide con el del cuerpo" });
+
+            var success = await _categoryService.UpdateCategoryAsync(id, dto);
+            if (!success) return NotFound(new { Message = "Categoría no encontrada" });
+
+            return NoContent(); // 204 No Content es el estándar para actualizaciones exitosas
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteCategory(int id)
+        {
+            var success = await _categoryService.DeleteCategoryAsync(id);
+            if (!success) return NotFound(new { Message = "Categoría no encontrada" });
+
+            return NoContent();
+        }
+    }
+}
+</file>
+
+<file path="Controllers/CheckoutController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Checkout;
+using NitroLiquor.API.Services;
+using System.Security.Claims;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize] // Protegido, requiere JWT
+    public class CheckoutController : ControllerBase
+    {
+        private readonly ICheckoutService _checkoutService;
+
+        public CheckoutController(ICheckoutService checkoutService)
+        {
+            _checkoutService = checkoutService;
+        }
+
+        private int GetUserIdFromToken()
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier) ?? User.FindFirst("nameid");
+            if (userIdClaim == null) throw new UnauthorizedAccessException("Token inválido.");
+            return int.Parse(userIdClaim.Value);
+        }
+
+        [HttpPost("process")]
+        public async Task<IActionResult> ProcessCheckout([FromBody] CheckoutRequestDTO request)
+        {
+            try
+            {
+                int userId = GetUserIdFromToken();
+                int orderId = await _checkoutService.ProcessCheckoutAsync(userId, request);
+                await _checkoutService.ProcessCheckoutAsync(userId, request);
+
+                return Ok(new { Message = "Pedido creado exitosamente.", OrderId = orderId });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+    }
+}
+</file>
+
+<file path="Controllers/DashboardController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.Services;
+
+[Authorize(Roles = "ADMIN")]
+[ApiController]
+[Route("api/[controller]")]
+public class DashboardController : ControllerBase
+{
+    private readonly IDashboardService _dashboardService;
+
+    public DashboardController(IDashboardService dashboardService)
+    {
+        _dashboardService = dashboardService;
+    }
+
+    [HttpGet("stats")]
+    public async Task<IActionResult> GetDashboardStats()
+    {
+        try
+        {
+            var stats = await _dashboardService.GetDashboardStatsAsync();
+            return Ok(stats);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { Message = "Error al obtener las estadísticas del dashboard.", Error = ex.Message });
+        }
+    }
+}
+</file>
+
+<file path="Controllers/ImagesController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(Roles = "ADMIN")] // Exigimos el token para probar seguridad completa
+    public class ImagesController : ControllerBase
+    {
+        private readonly IImageService _imageService;
+
+        public ImagesController(IImageService imageService)
+        {
+            _imageService = imageService;
+        }
+
+        [HttpPost("upload-test")]
+        public async Task<IActionResult> UploadTest(IFormFile file)
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest("Debes adjuntar un archivo.");
+
+            // Enviamos la imagen a una carpeta llamada "NitroTest" en Cloudinary
+            var imageUrl = await _imageService.UploadImageAsync(file, "NitroTest");
+
+            return Ok(new
+            {
+                Message = "¡Imagen subida con éxito!",
+                Url = imageUrl
+            });
+        }
+    }
+}
+</file>
+
+<file path="Controllers/InventoryController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(Roles = "ADMIN")] // Solo el admin debería ver qué comprar
+    public class InventoryController : ControllerBase
+    {
+        private readonly IInventoryService _inventoryService;
+
+        public InventoryController(IInventoryService inventoryService)
+        {
+            _inventoryService = inventoryService;
+        }
+
+        [HttpGet("suggested-order")]
+        public async Task<IActionResult> GetSuggestedOrder()
+        {
+            var suggestedItems = await _inventoryService.GetSuggestedOrderAsync();
+            return Ok(suggestedItems);
+        }
+    }
+}
+</file>
+
+<file path="Controllers/MovementsController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Movements;
+using NitroLiquor.API.Services.Interfaces;
+using System.Security.Claims;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class MovementsController : ControllerBase
+    {
+        private readonly IMovementService _movementService;
+
+        public MovementsController(IMovementService movementService)
+        {
+            _movementService = movementService;
+        }
+
+        public class UpdateStatusDTO
+        {
+            public int Status { get; set; } // Lo recibimos como int desde Angular
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpGet("ecommerce-orders")]
+        public async Task<IActionResult> GetEcommerceOrders()
+        {
+            return Ok(await _movementService.GetEcommerceOrdersAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(MovementCreateDTO dto)
+        {
+            try
+            {
+                var success = await _movementService.CreateMovementAsync(dto);
+                if (success) return Ok(new { message = "Movimiento y stock actualizados correctamente." });
+
+                return BadRequest("No se pudo registrar el movimiento.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll() => Ok(await _movementService.GetAllAsync());
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            try { return Ok(await _movementService.GetByIdAsync(id)); }
+            catch (Exception ex) { return NotFound(new { message = ex.Message }); }
+        }
+
+        [Authorize]
+        [HttpGet("my-orders")]
+        public async Task<IActionResult> GetMyOrders()
+        {
+            try
+            {
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                if (string.IsNullOrEmpty(userIdClaim))
+                {
+                    return Unauthorized(new { Message = "No autorizado o token inválido." });
+                }
+
+                int userId = int.Parse(userIdClaim);
+
+                // 2. Llamar al servicio que acabamos de crear
+                var orders = await _movementService.GetMyOrdersAsync(userId);
+
+                return Ok(orders);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpPut("{id}/status")]
+        public async Task<IActionResult> UpdateOrderStatus(int id, [FromBody] UpdateStatusDTO request)
+        {
+            try
+            {
+                var result = await _movementService.UpdateOrderStatusAsync(id, (byte)request.Status);
+                if (!result) return NotFound(new { Message = "Pedido no encontrado." });
+
+                return Ok(new { Message = "Estado actualizado correctamente." });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+    }
+}
+</file>
+
+<file path="Controllers/PaymentFormsController.cs">
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.PaymentForms;
+using NitroLiquor.API.Services.Interfaces;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class PaymentFormsController : ControllerBase
+    {
+        private readonly IPaymentFormService _service;
+
+        public PaymentFormsController(IPaymentFormService service)
+        {
+            _service = service;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll() => Ok(await _service.GetAllAsync());
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            try { return Ok(await _service.GetByIdAsync(id)); }
+            catch (Exception ex) { return NotFound(new { message = ex.Message }); }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(PaymentFormCreateDTO dto)
+        {
+            var created = await _service.CreateAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, PaymentFormCreateDTO dto)
+        {
+            if (!await _service.UpdateAsync(id, dto)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (!await _service.DeleteAsync(id)) return NotFound();
+            return NoContent();
+        }
+    }
+}
+</file>
+
+<file path="Controllers/ProductsController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Products;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize] // Exige token, puedes limitarlo con (Roles = "ADMIN") si deseas
+    public class ProductsController : ControllerBase
+    {
+        private readonly IProductService _productService;
+
+        public ProductsController(IProductService productService)
+        {
+            _productService = productService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProducts()
+        {
+            return Ok(await _productService.GetAllProductsAsync());
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetProduct(int id)
+        {
+            var product = await _productService.GetProductByIdAsync(id);
+            if (product == null) return NotFound(new { Message = "Producto no encontrado" });
+            return Ok(product);
+        }
+
+        // CAMBIO CLAVE: Usamos [FromForm] en lugar de [FromBody]
+        [HttpPost]
+        public async Task<IActionResult> CreateProduct([FromForm] ProductCreateDTO dto)
+        {
+            var created = await _productService.CreateProductAsync(dto);
+            return CreatedAtAction(nameof(GetProduct), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProduct(int id, [FromForm] ProductUpdateDTO dto)
+        {
+            if (id != dto.Id) return BadRequest(new { Message = "IDs no coinciden" });
+            if (!await _productService.UpdateProductAsync(id, dto)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            if (!await _productService.DeleteProductAsync(id)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpGet("paged")]
+        [AllowAnonymous] // Si es para el eCommerce público, quitamos el requisito del Token
+        public async Task<IActionResult> GetProductsPaged([FromQuery] ProductFilterDTO filter)
+        {
+            var result = await _productService.GetProductsPagedAsync(filter);
+            return Ok(result);
+        }
+    }
+}
+</file>
+
+<file path="Controllers/ProductTaxesController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.ProductTaxes;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(Roles = "ADMIN")]
+    public class ProductTaxesController : ControllerBase
+    {
+        private readonly IProductTaxService _productTaxService;
+
+        public ProductTaxesController(IProductTaxService productTaxService)
+        {
+            _productTaxService = productTaxService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProductTaxes()
+        {
+            return Ok(await _productTaxService.GetAllProductTaxesAsync());
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetProductTax(int id)
+        {
+            var tax = await _productTaxService.GetProductTaxByIdAsync(id);
+            if (tax == null) return NotFound(new { Message = "Impuesto no encontrado" });
+            return Ok(tax);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateProductTax([FromBody] ProductTaxCreateDTO dto)
+        {
+            var created = await _productTaxService.CreateProductTaxAsync(dto);
+            return CreatedAtAction(nameof(GetProductTax), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProductTax(int id, [FromBody] ProductTaxUpdateDTO dto)
+        {
+            if (id != dto.Id) return BadRequest(new { Message = "Los IDs no coinciden" });
+            if (!await _productTaxService.UpdateProductTaxAsync(id, dto)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProductTax(int id)
+        {
+            if (!await _productTaxService.DeleteProductTaxAsync(id)) return NotFound();
+            return NoContent();
+        }
+    }
+}
+</file>
+
+<file path="Controllers/ProvidersController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Providers;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(Roles = "ADMIN")]
+    public class ProvidersController : ControllerBase
+    {
+        private readonly IProviderService _providerService;
+
+        public ProvidersController(IProviderService providerService)
+        {
+            _providerService = providerService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProviders()
+        {
+            return Ok(await _providerService.GetAllProvidersAsync());
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetProvider(int id)
+        {
+            var provider = await _providerService.GetProviderByIdAsync(id);
+            if (provider == null) return NotFound(new { Message = "Proveedor no encontrado" });
+            return Ok(provider);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateProvider([FromBody] ProviderCreateDTO dto)
+        {
+            var created = await _providerService.CreateProviderAsync(dto);
+            return CreatedAtAction(nameof(GetProvider), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProvider(int id, [FromBody] ProviderUpdateDTO dto)
+        {
+            if (id != dto.Id) return BadRequest(new { Message = "IDs no coinciden" });
+            if (!await _providerService.UpdateProviderAsync(id, dto)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProvider(int id)
+        {
+            if (!await _providerService.DeleteProviderAsync(id)) return NotFound();
+            return NoContent();
+        }
+    }
+}
+</file>
+
+<file path="Controllers/RolesController.cs">
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Roles;
+using NitroLiquor.API.Services.Interfaces;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class RolesController : ControllerBase
+    {
+        private readonly IRoleService _roleService;
+
+        public RolesController(IRoleService roleService)
+        {
+            _roleService = roleService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var roles = await _roleService.GetAllRolesAsync();
+            return Ok(roles);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            try
+            {
+                var role = await _roleService.GetRoleByIdAsync(id);
+                return Ok(role);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(RoleCreateDTO dto)
+        {
+            var createdRole = await _roleService.CreateRoleAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = createdRole.Id }, createdRole);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, RoleCreateDTO dto)
+        {
+            var success = await _roleService.UpdateRoleAsync(id, dto);
+            if (!success) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var success = await _roleService.DeleteRoleAsync(id);
+            if (!success) return NotFound();
+            return NoContent();
+        }
+    }
+}
+</file>
+
+<file path="Controllers/SalesController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Sales;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize] // Protegido con JWT
+    public class SalesController : ControllerBase
+    {
+        private readonly ISaleService _saleService;
+
+        public SalesController(ISaleService saleService)
+        {
+            _saleService = saleService;
+        }
+
+        [HttpPost("pos")]
+        public async Task<IActionResult> ProcessPosSale([FromBody] SaleCreateDTO dto)
+        {
+            try
+            {
+                if (dto.Details == null || !dto.Details.Any())
+                    return BadRequest(new { Message = "La venta debe incluir al menos un producto." });
+
+                var success = await _saleService.ProcessPosSaleAsync(dto);
+
+                if (success)
+                    return Ok(new { Message = "Venta procesada y stock actualizado con éxito." });
+
+                return BadRequest(new { Message = "No se pudo procesar la venta." });
+            }
+            catch (Exception ex)
+            {
+                // Aquí capturamos los errores de stock insuficiente arrojados por el Rollback
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
+        [HttpPost("ecommerce")]
+        public async Task<IActionResult> ProcessEcommerceOrder([FromBody] EcommerceOrderCreateDTO dto)
+        {
+            try
+            {
+                if (dto.Details == null || !dto.Details.Any())
+                    return BadRequest(new { Message = "La orden debe incluir al menos un producto." });
+
+                var success = await _saleService.ProcessEcommerceOrderAsync(dto);
+
+                if (success)
+                    return Ok(new { Message = "Orden de eCommerce recibida y stock reservado con éxito." });
+
+                return BadRequest(new { Message = "No se pudo procesar la orden." });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+    }
+}
+</file>
+
+<file path="Controllers/ShippingMethodsController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.ShippingMethods;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize] // En tu app, el checkout exige login, así que todo puede estar protegido
+    public class ShippingMethodsController : ControllerBase
+    {
+        private readonly IShippingMethodService _shippingMethodService;
+
+        public ShippingMethodsController(IShippingMethodService shippingMethodService)
+        {
+            _shippingMethodService = shippingMethodService;
+        }
+
+        // Endpoint para el Admin (ve todos, activos e inactivos)
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            try
+            {
+                return Ok(await _shippingMethodService.GetAllAsync());
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+
+        // Endpoint para el Carrito (ve SOLO activos)
+        [HttpGet("active")]
+        public async Task<IActionResult> GetActive()
+        {
+            try
+            {
+                return Ok(await _shippingMethodService.GetActiveAsync());
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _shippingMethodService.GetByIdAsync(id);
+            if (result == null) return NotFound(new { Message = "Método de envío no encontrado." });
+            return Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] ShippingMethodCreateDTO dto)
+        {
+            try
+            {
+                var result = await _shippingMethodService.CreateAsync(dto);
+                return Ok(new { Message = "Método de envío creado correctamente.", Data = result });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] ShippingMethodUpdateDTO dto)
+        {
+            try
+            {
+                var success = await _shippingMethodService.UpdateAsync(id, dto);
+                if (!success) return NotFound(new { Message = "Método de envío no encontrado." });
+
+                return Ok(new { Message = "Método de envío actualizado." });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                var success = await _shippingMethodService.DeleteAsync(id);
+                if (!success) return NotFound(new { Message = "Método de envío no encontrado." });
+
+                return Ok(new { Message = "Método de envío eliminado." });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+    }
+}
+</file>
+
+<file path="Controllers/SupplierOrdersController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.SupplierOrders;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(Roles = "ADMIN")] // Solo administradores/almacenistas pueden ingresar compras
+    public class SupplierOrdersController : ControllerBase
+    {
+        private readonly ISupplierOrderService _supplierOrderService;
+
+        public SupplierOrdersController(ISupplierOrderService supplierOrderService)
+        {
+            _supplierOrderService = supplierOrderService;
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ProcessOrder([FromBody] SupplierOrderCreateDTO dto)
+        {
+            try
+            {
+                if (dto.Details == null || !dto.Details.Any())
+                    return BadRequest(new { Message = "La orden debe incluir al menos un producto." });
+
+                var success = await _supplierOrderService.ProcessSupplierOrderAsync(dto);
+
+                if (success)
+                    return Ok(new { Message = "Orden de compra procesada y stock ingresado con éxito." });
+
+                return BadRequest(new { Message = "No se pudo procesar la orden de compra." });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+    }
+}
+</file>
+
+<file path="Controllers/UserAddressesController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.UserAddresses;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize] // Protegido, requiere token
+    public class UserAddressesController : ControllerBase
+    {
+        private readonly IUserAddressService _addressService;
+
+        public UserAddressesController(IUserAddressService addressService)
+        {
+            _addressService = addressService;
+        }
+
+        // Obtener la libreta de direcciones de un usuario específico
+        [HttpGet("user/{userId}")]
+        public async Task<IActionResult> GetUserAddresses(int userId)
+        {
+            return Ok(await _addressService.GetAddressesByUserIdAsync(userId));
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetAddress(int id)
+        {
+            var address = await _addressService.GetAddressByIdAsync(id);
+            if (address == null) return NotFound(new { Message = "Dirección no encontrada" });
+            return Ok(address);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateAddress([FromBody] UserAddressCreateDTO dto)
+        {
+            var created = await _addressService.CreateAddressAsync(dto);
+            return CreatedAtAction(nameof(GetAddress), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateAddress(int id, [FromBody] UserAddressUpdateDTO dto)
+        {
+            if (id != dto.Id) return BadRequest(new { Message = "Los IDs no coinciden" });
+            if (!await _addressService.UpdateAddressAsync(id, dto)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteAddress(int id)
+        {
+            if (!await _addressService.DeleteAddressAsync(id)) return NotFound();
+            return NoContent();
+        }
+    }
+}
+</file>
+
+<file path="Controllers/UsersController.cs">
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NitroLiquor.API.DTOs.Users;
+using NitroLiquor.API.Services;
+
+namespace NitroLiquor.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UsersController : ControllerBase
+    {
+        private readonly IUserService _userService;
+
+        public UsersController(IUserService userService)
+        {
+            _userService = userService;
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "ADMIN")]
+        public async Task<IActionResult> GetUsers()
+        {
+            return Ok(await _userService.GetAllUsersAsync());
+        }
+
+        [HttpGet("{id}")]
+        [Authorize]
+        public async Task<IActionResult> GetUser(int id)
+        {
+            var user = await _userService.GetUserByIdAsync(id);
+            if (user == null) return NotFound(new { Message = "Usuario no encontrado" });
+            return Ok(user);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "ADMIN")]
+        public async Task<IActionResult> CreateUser([FromBody] UserCreateDTO dto)
+        {
+            var created = await _userService.CreateUserAsync(dto);
+            return CreatedAtAction(nameof(GetUser), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        [Authorize]
+        public async Task<IActionResult> UpdateUser(int id, [FromBody] UserUpdateDTO dto)
+        {
+            if (id != dto.Id) return BadRequest(new { Message = "IDs no coinciden" });
+            if (!await _userService.UpdateUserAsync(id, dto)) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        [Authorize(Roles = "ADMIN")]
+        public async Task<IActionResult> DeleteUser(int id)
+        {
+            if (!await _userService.DeleteUserAsync(id)) return NotFound();
+            return NoContent();
+        }
+
+        [Authorize] // <--- Permite cualquier usuario autenticado (Cliente o Admin)
+        [HttpGet("me")]
+        public async Task<IActionResult> GetMyProfile()
+        {
+            var userId = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value!);
+            var user = await _userService.GetUserByIdAsync(userId);
+            if (user == null) return NotFound(new { Message = "Usuario no encontrado." });
+            return Ok(user);
+        }
+
+        [Authorize]
+        [HttpPut("me")]
+        public async Task<IActionResult> UpdateMyProfile([FromBody] UserUpdateDTO dto)
+        {
+            var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim)) return Unauthorized();
+
+            int userId = int.Parse(userIdClaim);
+
+            // LLAMAMOS AL NUEVO MÉTODO SEGURO
+            var result = await _userService.UpdateMyProfileAsync(userId, dto);
+
+            if (!result) return NotFound(new { Message = "No se pudo actualizar el perfil." });
+
+            return Ok(new { Message = "Perfil actualizado correctamente." });
+        }
+    }
+}
+</file>
+
+<file path="DTOs/Auth/AuthResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Auth
+{
+    public class AuthResponseDTO
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; } = string.Empty;
+        public string Token { get; set; } = string.Empty;
+    }
+}
+</file>
+
+<file path="DTOs/Auth/LoginRequestDTO.cs">
+namespace NitroLiquor.API.DTOs.Auth
+{
+    public class LoginRequestDTO
+    {
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+}
+</file>
+
+<file path="DTOs/Auth/RegisterRequestDTO.cs">
+namespace NitroLiquor.API.DTOs.Auth
+{
+    public class RegisterRequestDTO
+    {
+        public string Document { get; set; } = null!;
+        public string Name { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public string Username { get; set; } = null!;
+        public string Email { get; set; } = null!;
+        public string Password { get; set; } = null!;
+        public string PhoneNumber { get; set; } = null!;
+    }
+}
+</file>
+
+<file path="DTOs/Categories/CategoryCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Categories
+{
+    public class CategoryCreateDTO
+    {
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Categories/CategoryResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Categories
+{
+    public class CategoryResponseDTO
+    {
+        // Asegúrate de que los nombres coincidan con los de tu modelo original ProductCategory
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Categories/CategoryUpdateDTO.cs">
+namespace NitroLiquor.API.DTOs.Categories
+{
+    public class CategoryUpdateDTO
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Checkout/CheckoutRequestDTO.cs">
+namespace NitroLiquor.API.DTOs.Checkout
+{
+    // Objeto principal que recibe el controlador
+    public class CheckoutRequestDTO
+    {
+        public List<CheckoutItemDTO> Items { get; set; } = new();
+        public decimal TotalAmount { get; set; }
+        public int PaymentFormId { get; set; }
+        public int ShippingMethodId { get; set; }
+        public string AddressOption { get; set; } = null!;
+        public int? SavedAddressId { get; set; }
+        public CheckoutAddressDTO? NewAddressData { get; set; }
+    }
+
+    // Detalle de los productos
+    public class CheckoutItemDTO
+    {
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+        public decimal Price { get; set; }
+        public decimal Subtotal { get; set; }
+    }
+
+    // Detalle de la nueva dirección (si aplica)
+    public class CheckoutAddressDTO
+    {
+        public string? Document { get; set; }
+        public string Name { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public string Email { get; set; } = null!;
+        public string PhoneNumber { get; set; } = null!;
+        public string? CompanyName { get; set; }
+        public string AddressLine1 { get; set; } = null!;
+        public string? AddressLine2 { get; set; }
+        public string City { get; set; } = null!;
+        public string State { get; set; } = null!;
+        public string Country { get; set; } = "Colombia";
+        public string? PostalCode { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Dashboard/DashboardStatsDTO.cs">
+public class LowStockItemDTO
+{
+    public string Name { get; set; } = string.Empty;
+    public int Stock { get; set; }
+}
+
+public class DailySaleDTO
+{
+    public string Date { get; set; } = string.Empty;
+    public decimal Total { get; set; }
+}
+
+public class DashboardStatsDTO
+{
+    public decimal MonthlySales { get; set; }
+    public int TotalOrdersThisMonth { get; set; }
+    public string BestSellingDay { get; set; } = string.Empty;
+    public string TopProduct { get; set; } = string.Empty;
+    public string MostExpensiveProduct { get; set; } = string.Empty;
+
+    // NUEVAS PROPIEDADES
+    public List<DailySaleDTO> Last7DaysSales { get; set; } = new List<DailySaleDTO>();
+    public List<LowStockItemDTO> LowStockProducts { get; set; } = new List<LowStockItemDTO>();
+}
+</file>
+
+<file path="DTOs/Inventory/SuggestedOrderItemDTO.cs">
+namespace NitroLiquor.API.DTOs.Inventory
+{
+    public class SuggestedOrderItemDTO
+    {
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = string.Empty;
+        public string ProviderName { get; set; } = string.Empty;
+        public int CurrentStock { get; set; }
+        public int MinStock { get; set; }
+        public int MaxStock { get; set; }
+
+        // El cálculo de cuántas botellas pedir
+        public int QuantityToOrder { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Movements/MovementCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Movements
+{
+    public class MovementCreateDTO
+    {
+        public string OrderNumber { get; set; } = string.Empty;
+        public DateTime? OrderDate { get; set; }
+        public DateTime? PaymentDate { get; set; }
+
+        // Aquí enviaremos "AJUSTE", "VENTA" o "COMPRA"
+        public string Type { get; set; } = string.Empty;
+
+        public string? Note { get; set; }
+        public decimal Total { get; set; }
+        public int? BuyerId { get; set; }
+
+        // Obligatorios según tu BD
+        public int ResponsibleId { get; set; }
+        public int PaymentFormId { get; set; }
+
+        public int? ShippingMethodId { get; set; }
+        public byte? Status { get; set; }
+
+        // Lista de productos afectados en este movimiento
+        public List<MovementDetailCreateDTO> Details { get; set; } = new List<MovementDetailCreateDTO>();
+    }
+}
+</file>
+
+<file path="DTOs/Movements/MovementDetailCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Movements
+{
+    public class MovementDetailCreateDTO
+    {
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+        public decimal Subtotal { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Movements/MovementDetailResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Movements
+{
+    public class MovementDetailResponseDTO
+    {
+        public int Id { get; set; }
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = string.Empty;
+        public int Quantity { get; set; }
+        public decimal Subtotal { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Movements/MovementResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Movements
+{
+    public class MovementResponseDTO
+    {
+        public int Id { get; set; }
+        public string OrderNumber { get; set; } = string.Empty;
+        public DateTime? OrderDate { get; set; }
+        public string Type { get; set; } = string.Empty;
+        public string? Note { get; set; }
+        public decimal Total { get; set; }
+        public byte? Status { get; set; } 
+        public List<MovementDetailResponseDTO> Details { get; set; } = new List<MovementDetailResponseDTO>();
+    }
+}
+</file>
+
+<file path="DTOs/Movements/MyOrderResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Movements
+{
+    public class MyOrderResponseDTO
+    {
+        public int Id { get; set; }
+        public string OrderNumber { get; set; } = null!;
+        public DateTime? OrderDate { get; set; }
+        public decimal Total { get; set; }
+        public int? Status { get; set; } // 1: Pendiente, 2: Empacando, 3: Enviado, 4: Entregado
+        public int ItemsCount { get; set; } // Cuántos productos compró en total en esa orden
+    }
+}
+</file>
+
+<file path="DTOs/PaymentForms/PaymentFormCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.PaymentForms
+{
+    public class PaymentFormCreateDTO
+    {
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public string? Visibility { get; set; }
+        public bool? IsActive { get; set; } = true;
+    }
+}
+</file>
+
+<file path="DTOs/PaymentForms/PaymentFormResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.PaymentForms
+{
+    public class PaymentFormResponseDTO
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public string? Visibility { get; set; }
+        public bool? IsActive { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Products/ProductCreateDTO.cs">
+using Microsoft.AspNetCore.Http;
+
+namespace NitroLiquor.API.DTOs.Products
+{
+    public class ProductCreateDTO
+    {
+        public string Reference { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public decimal? PricePurchase { get; set; }
+        public decimal PriceSale { get; set; } 
+        public int? Quantity { get; set; }
+        public int? StockMinimum { get; set; }
+        public int? StockMaximum { get; set; }
+        public int ProductCategoryId { get; set; }
+        public int SupplierId { get; set; }
+        public int ProductTaxId { get; set; } 
+
+        // Archivo físico que enviaremos desde el frontend
+        public IFormFile? Image { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Products/ProductFilterDTO.cs">
+namespace NitroLiquor.API.DTOs.Products
+{
+    public class ProductFilterDTO
+    {
+        public int PageNumber { get; set; } = 1;
+        public int PageSize { get; set; } = 10;
+        public string? SearchTerm { get; set; }
+        public int? CategoryId { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Products/ProductResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Products
+{
+    public class ProductResponseDTO
+    {
+        public int Id { get; set; }
+        public string Reference { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public string? ImageUrl { get; set; }
+        public decimal? PricePurchase { get; set; }
+        public decimal PriceSale { get; set; }
+        public int? Quantity { get; set; }
+        public int? StockMinimum { get; set; }
+        public int? StockMaximum { get; set; }
+        public int ProductCategoryId { get; set; }
+        public int SupplierId { get; set; }
+        public int ProductTaxId { get; set; }
+        public byte? Status { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Products/ProductUpdateDTO.cs">
+using Microsoft.AspNetCore.Http;
+
+namespace NitroLiquor.API.DTOs.Products
+{
+    public class ProductUpdateDTO
+    {
+        public int Id { get; set; }
+        public string Reference { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public decimal? PricePurchase { get; set; }
+        public decimal PriceSale { get; set; }
+        public int? Quantity { get; set; }
+        public int? StockMinimum { get; set; }
+        public int? StockMaximum { get; set; }
+        public int ProductCategoryId { get; set; }
+        public int SupplierId { get; set; }
+        public int ProductTaxId { get; set; }
+
+        // Archivo físico que enviaremos desde el frontend
+        public IFormFile? Image { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/ProductTaxes/ProductTaxCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.ProductTaxes
+{
+    public class ProductTaxCreateDTO
+    {
+        public string Name { get; set; } = string.Empty;
+        public decimal Percentage { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/ProductTaxes/ProductTaxResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.ProductTaxes
+{
+    public class ProductTaxResponseDTO
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public decimal Percentage { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/ProductTaxes/ProductTaxUpdateDTO.cs">
+namespace NitroLiquor.API.DTOs.ProductTaxes
+{
+    public class ProductTaxUpdateDTO
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public decimal Percentage { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Providers/ProviderCreateDTO.cs">
+public class ProviderCreateDTO
+{
+    public string Nit { get; set; } = string.Empty; 
+    public string Name { get; set; } = string.Empty;
+    public string? Email { get; set; }
+    public string? Phone1 { get; set; } 
+}
+</file>
+
+<file path="DTOs/Providers/ProviderResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Providers
+{
+    public class ProviderResponseDTO
+    {
+        public int Id { get; set; }
+        public string Document { get; set; } = string.Empty; // NIT o Cédula
+        public string Name { get; set; } = string.Empty;
+        public string? Email { get; set; }
+        public string? Phone { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Providers/ProviderUpdateDTO.cs">
+namespace NitroLiquor.API.DTOs.Providers
+{
+    public class ProviderUpdateDTO
+    {
+        public int Id { get; set; }
+        public string Document { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string? Email { get; set; }
+        public string? Phone { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Roles/RoleCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Roles
+{
+    public class RoleCreateDTO
+    {
+        public string Code { get; set; } = string.Empty;
+        public string? Description { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Roles/RoleResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Roles
+{
+    public class RoleResponseDTO
+    {
+        public int Id { get; set; }
+        public string Code { get; set; } = string.Empty;
+        public string? Description { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Sales/EcommerceOrderCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Sales
+{
+    public class EcommerceOrderCreateDTO
+    {
+        public int BuyerId { get; set; } // En eCommerce es obligatorio
+        public int PaymentFormId { get; set; }
+        public int ShippingMethodId { get; set; } // Obligatorio para enviar el producto
+        public string? Note { get; set; }
+        public int SelectedUserAddressId { get; set; }
+        public List<SaleDetailCreateDTO> Details { get; set; } = new List<SaleDetailCreateDTO>();
+    }
+}
+</file>
+
+<file path="DTOs/Sales/SaleCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Sales
+{
+    public class SaleCreateDTO
+    {
+        public int ResponsibleId { get; set; } // El usuario (cajero) que hace la venta
+        public int? BuyerId { get; set; } // Cliente (opcional)
+        public int PaymentFormId { get; set; } // ID del método de pago (ej. 1 = Efectivo)
+        public string? Note { get; set; }
+
+        public List<SaleDetailCreateDTO> Details { get; set; } = new List<SaleDetailCreateDTO>();
+    }
+}
+</file>
+
+<file path="DTOs/Sales/SaleDetailCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Sales
+{
+    public class SaleDetailCreateDTO
+    {
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+        public decimal UnitPrice { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/ShippingMethods/ShippingMethodCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.ShippingMethods
+{
+    public class ShippingMethodCreateDTO
+    {
+        public string Name { get; set; } = null!;
+        public decimal Price { get; set; }
+        public bool? IsActive { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/ShippingMethods/ShippingMethodResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.ShippingMethods
+{
+    public class ShippingMethodResponseDTO
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = null!;
+        public decimal Price { get; set; }
+        public bool? IsActive { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/ShippingMethods/ShippingMethodUpdateDTO.cs">
+namespace NitroLiquor.API.DTOs.ShippingMethods
+{
+    public class ShippingMethodUpdateDTO
+    {
+        public string Name { get; set; } = null!;
+        public decimal Price { get; set; }
+        public bool? IsActive { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/SupplierOrders/SupplierOrderCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.SupplierOrders
+{
+    public class SupplierOrderCreateDTO
+    {
+        public int SupplierId { get; set; }
+        public int ResponsibleId { get; set; } // El usuario (almacenista) que recibe el pedido
+        public string? OrderType { get; set; } // Ej: "COMPRA DIRECTA", "REPOSICIÓN"
+        public string? Observation { get; set; }
+
+        public List<SupplierOrderDetailCreateDTO> Details { get; set; } = new List<SupplierOrderDetailCreateDTO>();
+    }
+}
+</file>
+
+<file path="DTOs/SupplierOrders/SupplierOrderDetailCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.SupplierOrders
+{
+    public class SupplierOrderDetailCreateDTO
+    {
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+        // Solicitamos el costo unitario para que el backend calcule el subtotal
+        public decimal UnitCost { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/UserAddresses/UserAddressCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.UserAddresses
+{
+    public class UserAddressCreateDTO
+    {
+        public int UserId { get; set; } // A quién le pertenece esta dirección
+        public string AddressLine1 { get; set; } = string.Empty;
+        public string? AddressLine2 { get; set; }
+        public string City { get; set; } = string.Empty;
+        public string State { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+        public string? PostalCode { get; set; }
+        public string? CompanyName { get; set; }
+        public string? Document { get; set; }
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
+        public string? Phone { get; set; }
+        public string? Type { get; set; } // Ej: 'SHIPPING', 'BILLING'
+    }
+}
+</file>
+
+<file path="DTOs/UserAddresses/UserAddressResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.UserAddresses
+{
+    public class UserAddressResponseDTO
+    {
+        public int Id { get; set; }
+        public int UserId { get; set; }
+        public string AddressLine1 { get; set; } = string.Empty;
+        public string? AddressLine2 { get; set; }
+        public string City { get; set; } = string.Empty;
+        public string State { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+        public string? PostalCode { get; set; }
+        public string? CompanyName { get; set; }
+        public string? Document { get; set; }
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
+        public string? Phone { get; set; }
+        public string? Type { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/UserAddresses/UserAddressUpdateDTO.cs">
+namespace NitroLiquor.API.DTOs.UserAddresses
+{
+    public class UserAddressUpdateDTO
+    {
+        public int Id { get; set; }
+        public string AddressLine1 { get; set; } = string.Empty;
+        public string? AddressLine2 { get; set; }
+        public string City { get; set; } = string.Empty;
+        public string State { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+        public string? PostalCode { get; set; }
+        public string? CompanyName { get; set; }
+        public string? Document { get; set; }
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
+        public string? Phone { get; set; }
+        public string? Type { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Users/UserCreateDTO.cs">
+namespace NitroLiquor.API.DTOs.Users
+{
+    public class UserCreateDTO
+    {
+        public string Document { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;  
+        public string Username { get; set; } = string.Empty;  
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+        public string? PhoneNumber { get; set; }              
+        public DateTime? BirthDate { get; set; }             
+        public int RolId { get; set; }               
+    }
+}
+</file>
+
+<file path="DTOs/Users/UserResponseDTO.cs">
+namespace NitroLiquor.API.DTOs.Users
+{
+    public class UserResponseDTO
+    {
+        public int Id { get; set; }
+        public string Document { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public int Status { get; set; }
+        public int RolId { get; set; }
+    }
+}
+</file>
+
+<file path="DTOs/Users/UserUpdateDTO.cs">
+namespace NitroLiquor.API.DTOs.Users
+{
+    public class UserUpdateDTO
+    {
+        public int Id { get; set; }
+        public string Document { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+        public string? PhoneNumber { get; set; }
+        public DateTime? BirthDate { get; set; }
+        public int Status { get; set; }
+        public int RolId { get; set; }
+    }
+}
+</file>
+
+<file path="Helpers/PagedResponse.cs">
+namespace NitroLiquor.API.Helpers
+{
+    public class PagedResponse<T>
+    {
+        public int TotalItems { get; set; }
+        public int TotalPages { get; set; }
+        public int CurrentPage { get; set; }
+        public IEnumerable<T> Data { get; set; } = new List<T>();
+    }
+}
+</file>
+
+<file path="Middlewares/ExceptionMiddleware.cs">
+using System.Net;
+using System.Text.Json;
+
+namespace NitroLiquor.API.Middlewares
+{
+    public class ExceptionMiddleware
+    {
+        private readonly RequestDelegate _next;
+        private readonly ILogger<ExceptionMiddleware> _logger;
+
+        public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
+        {
+            _next = next;
+            _logger = logger;
+        }
+
+        public async Task InvokeAsync(HttpContext context)
+        {
+            try
+            {
+                // Permite que la petición continúe su camino
+                await _next(context);
+            }
+            catch (Exception ex)
+            {
+                // Si algo explota en cualquier parte de la API, lo atrapamos aquí
+                _logger.LogError(ex, "Ha ocurrido un error no controlado.");
+                await HandleExceptionAsync(context, ex);
+            }
+        }
+
+        private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+        {
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+
+            // Estructura estándar para el JSON de error
+            var response = new
+            {
+                StatusCode = context.Response.StatusCode,
+                Message = "Error interno del servidor. Por favor, contacte al administrador.",
+                Detailed = exception.Message // En producción, esto se suele ocultar
+            };
+
+            var jsonResponse = JsonSerializer.Serialize(response);
+            return context.Response.WriteAsync(jsonResponse);
+        }
+    }
+}
+</file>
+
+<file path="Models/BusinessManagementNitroContext.cs">
+using System;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+
+namespace NitroLiquor.API.Models;
+
+public partial class BusinessManagementNitroContext : DbContext
+{
+    public BusinessManagementNitroContext()
+    {
+    }
+
+    public BusinessManagementNitroContext(DbContextOptions<BusinessManagementNitroContext> options)
+        : base(options)
+    {
+    }
+
+    public virtual DbSet<Movement> Movements { get; set; }
+
+    public virtual DbSet<MovementAddressDetail> MovementAddressDetails { get; set; }
+
+    public virtual DbSet<MovementDetail> MovementDetails { get; set; }
+
+    public virtual DbSet<PaymentForm> PaymentForms { get; set; }
+
+    public virtual DbSet<Product> Products { get; set; }
+
+    public virtual DbSet<ProductCategory> ProductCategories { get; set; }
+
+    public virtual DbSet<ProductTax> ProductTaxes { get; set; }
+
+    public virtual DbSet<Rol> Rols { get; set; }
+
+    public virtual DbSet<ShippingMethod> ShippingMethods { get; set; }
+
+    public virtual DbSet<Supplier> Suppliers { get; set; }
+
+    public virtual DbSet<SupplierOrder> SupplierOrders { get; set; }
+
+    public virtual DbSet<SupplierOrderDetail> SupplierOrderDetails { get; set; }
+
+    public virtual DbSet<User> Users { get; set; }
+
+    public virtual DbSet<UserAddress> UserAddresses { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Movement>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__movement__3213E83FAAF50B6B");
+
+            entity.ToTable("movement");
+
+            entity.HasIndex(e => e.OrderNumber, "UQ__movement__730E34DFC2BD7772").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.BuyerId).HasColumnName("buyer_id");
+            entity.Property(e => e.Note).HasColumnName("note");
+            entity.Property(e => e.OrderDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("order_date");
+            entity.Property(e => e.OrderNumber)
+                .HasMaxLength(100)
+                .HasColumnName("order_number");
+            entity.Property(e => e.PaymentDate).HasColumnName("payment_date");
+            entity.Property(e => e.PaymentFormId).HasColumnName("payment_form_id");
+            entity.Property(e => e.ResponsibleId).HasColumnName("responsible_id");
+            entity.Property(e => e.ShippingMethodId).HasColumnName("shipping_method_id");
+            entity.Property(e => e.Status)
+                .HasDefaultValue((byte)1)
+                .HasColumnName("status");
+            entity.Property(e => e.Total)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("total");
+            entity.Property(e => e.Type)
+                .HasMaxLength(50)
+                .HasColumnName("type");
+
+            entity.HasOne(d => d.Buyer).WithMany(p => p.MovementBuyers)
+                .HasForeignKey(d => d.BuyerId)
+                .HasConstraintName("FK_mov_buyer");
+
+            entity.HasOne(d => d.PaymentForm).WithMany(p => p.Movements)
+                .HasForeignKey(d => d.PaymentFormId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_mov_payment");
+
+            entity.HasOne(d => d.Responsible).WithMany(p => p.MovementResponsibles)
+                .HasForeignKey(d => d.ResponsibleId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_mov_responsible");
+
+            entity.HasOne(d => d.ShippingMethod).WithMany(p => p.Movements)
+                .HasForeignKey(d => d.ShippingMethodId)
+                .HasConstraintName("FK_mov_shipping");
+        });
+
+        modelBuilder.Entity<MovementAddressDetail>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__movement__3213E83FAB43DCF4");
+
+            entity.ToTable("movement_address_detail");
+
+            entity.HasIndex(e => e.MovementId, "UQ__movement__AB1D10231F0090BE").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Address1)
+                .HasMaxLength(255)
+                .HasColumnName("address1");
+            entity.Property(e => e.Address2)
+                .HasMaxLength(255)
+                .HasColumnName("address2");
+            entity.Property(e => e.City)
+                .HasMaxLength(100)
+                .HasColumnName("city");
+            entity.Property(e => e.CompanyName)
+                .HasMaxLength(100)
+                .HasColumnName("company_name");
+            entity.Property(e => e.Country)
+                .HasMaxLength(100)
+                .HasColumnName("country");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("created_at");
+            entity.Property(e => e.Document)
+                .HasMaxLength(50)
+                .HasColumnName("document");
+            entity.Property(e => e.Email)
+                .HasMaxLength(255)
+                .HasColumnName("email");
+            entity.Property(e => e.LastName)
+                .HasMaxLength(100)
+                .HasColumnName("last_name");
+            entity.Property(e => e.MovementId).HasColumnName("movement_id");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .HasColumnName("name");
+            entity.Property(e => e.PhoneNumber)
+                .HasMaxLength(50)
+                .HasColumnName("phone_number");
+            entity.Property(e => e.PostalCode)
+                .HasMaxLength(20)
+                .HasColumnName("postal_code");
+            entity.Property(e => e.State)
+                .HasMaxLength(100)
+                .HasColumnName("state");
+            entity.Property(e => e.Type)
+                .HasMaxLength(50)
+                .HasColumnName("type");
+
+            entity.HasOne(d => d.Movement).WithOne(p => p.MovementAddressDetail)
+                .HasForeignKey<MovementAddressDetail>(d => d.MovementId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_mad_movement");
+        });
+
+        modelBuilder.Entity<MovementDetail>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__movement__3213E83FE86C0394");
+
+            entity.ToTable("movement_detail");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.MovementId).HasColumnName("movement_id");
+            entity.Property(e => e.ProductId).HasColumnName("product_id");
+            entity.Property(e => e.Quantity).HasColumnName("quantity");
+            entity.Property(e => e.Subtotal)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("subtotal");
+
+            entity.HasOne(d => d.Movement).WithMany(p => p.MovementDetails)
+                .HasForeignKey(d => d.MovementId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_md_movement");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.MovementDetails)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_md_product");
+        });
+
+        modelBuilder.Entity<PaymentForm>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__payment___3213E83FEABDDDAF");
+
+            entity.ToTable("payment_form");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .HasColumnName("description");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .HasColumnName("name");
+            entity.Property(e => e.Visibility)
+                .HasMaxLength(50)
+                .HasColumnName("visibility");
+        });
+
+        modelBuilder.Entity<Product>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__product__3213E83F510EF21C");
+
+            entity.ToTable("product");
+
+            entity.HasIndex(e => e.Reference, "UQ__product__FD90DA997E40EC3E").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CreateAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("create_at");
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.Name)
+                .HasMaxLength(200)
+                .HasColumnName("name");
+            entity.Property(e => e.PricePurchase)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("price_purchase");
+            entity.Property(e => e.PriceSale)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("price_sale");
+            entity.Property(e => e.ProductCategoryId).HasColumnName("product_category_id");
+            entity.Property(e => e.ProductTaxId).HasColumnName("product_tax_id");
+            entity.Property(e => e.Quantity)
+                .HasDefaultValue(0)
+                .HasColumnName("quantity");
+            entity.Property(e => e.Reference)
+                .HasMaxLength(100)
+                .HasColumnName("reference");
+            entity.Property(e => e.Status)
+                .HasDefaultValue((byte)1)
+                .HasColumnName("status");
+            entity.Property(e => e.StockMaximum)
+                .HasDefaultValue(0)
+                .HasColumnName("stock_maximum");
+            entity.Property(e => e.StockMinimum)
+                .HasDefaultValue(0)
+                .HasColumnName("stock_minimum");
+            entity.Property(e => e.SupplierId).HasColumnName("supplier_id");
+
+            entity.HasOne(d => d.ProductCategory).WithMany(p => p.Products)
+                .HasForeignKey(d => d.ProductCategoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_product_category");
+
+            entity.HasOne(d => d.ProductTax).WithMany(p => p.Products)
+                .HasForeignKey(d => d.ProductTaxId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_product_tax");
+
+            entity.HasOne(d => d.Supplier).WithMany(p => p.Products)
+                .HasForeignKey(d => d.SupplierId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_product_supplier");
+        });
+
+        modelBuilder.Entity<ProductCategory>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__product___3213E83FD9C43FBD");
+
+            entity.ToTable("product_category");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Icon)
+                .HasMaxLength(255)
+                .HasColumnName("icon");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .HasColumnName("name");
+            entity.Property(e => e.ParentId).HasColumnName("parent_id");
+
+            entity.HasOne(d => d.Parent).WithMany(p => p.InverseParent)
+                .HasForeignKey(d => d.ParentId)
+                .HasConstraintName("FK_category_parent");
+        });
+
+        modelBuilder.Entity<ProductTax>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__product___3213E83F9BEF7A1B");
+
+            entity.ToTable("product_tax");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName("name");
+            entity.Property(e => e.Percentage)
+                .HasColumnType("decimal(5, 2)")
+                .HasColumnName("percentage");
+        });
+
+        modelBuilder.Entity<Rol>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__rol__3213E83FC90F1174");
+
+            entity.ToTable("rol");
+
+            entity.HasIndex(e => e.Code, "UQ__rol__357D4CF9BF140618").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(50)
+                .HasColumnName("code");
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .HasColumnName("description");
+        });
+
+        modelBuilder.Entity<ShippingMethod>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__shipping__3213E83F1E61DF00");
+
+            entity.ToTable("shipping_method");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .HasColumnName("name");
+            entity.Property(e => e.Price)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("price");
+        });
+
+        modelBuilder.Entity<Supplier>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__supplier__3213E83FAD84367C");
+
+            entity.ToTable("supplier");
+
+            entity.HasIndex(e => e.Nit, "UQ__supplier__DF97D0E4C0459DA9").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Address)
+                .HasMaxLength(255)
+                .HasColumnName("address");
+            entity.Property(e => e.Email)
+                .HasMaxLength(255)
+                .HasColumnName("email");
+            entity.Property(e => e.Name)
+                .HasMaxLength(200)
+                .HasColumnName("name");
+            entity.Property(e => e.Nit)
+                .HasMaxLength(50)
+                .HasColumnName("nit");
+            entity.Property(e => e.Observation).HasColumnName("observation");
+            entity.Property(e => e.Phone1)
+                .HasMaxLength(50)
+                .HasColumnName("phone1");
+            entity.Property(e => e.Phone2)
+                .HasMaxLength(50)
+                .HasColumnName("phone2");
+        });
+
+        modelBuilder.Entity<SupplierOrder>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__supplier__3213E83F0DA6D2D0");
+
+            entity.ToTable("supplier_order");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.DateGeneration)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("date_generation");
+            entity.Property(e => e.Observation).HasColumnName("observation");
+            entity.Property(e => e.OrderType)
+                .HasMaxLength(50)
+                .HasColumnName("order_type");
+            entity.Property(e => e.ResponsibleId).HasColumnName("responsible_id");
+            entity.Property(e => e.Status)
+                .HasDefaultValue((byte)1)
+                .HasColumnName("status");
+            entity.Property(e => e.SupplierId).HasColumnName("supplier_id");
+            entity.Property(e => e.Total)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("total");
+
+            entity.HasOne(d => d.Responsible).WithMany(p => p.SupplierOrders)
+                .HasForeignKey(d => d.ResponsibleId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_suporder_user");
+
+            entity.HasOne(d => d.Supplier).WithMany(p => p.SupplierOrders)
+                .HasForeignKey(d => d.SupplierId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_suporder_supplier");
+        });
+
+        modelBuilder.Entity<SupplierOrderDetail>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__supplier__3213E83F8031699A");
+
+            entity.ToTable("supplier_order_detail");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.ProductId).HasColumnName("product_id");
+            entity.Property(e => e.Quantity).HasColumnName("quantity");
+            entity.Property(e => e.Subtotal)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("subtotal");
+            entity.Property(e => e.SupplierOrderId).HasColumnName("supplier_order_id");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.SupplierOrderDetails)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_sod_product");
+
+            entity.HasOne(d => d.SupplierOrder).WithMany(p => p.SupplierOrderDetails)
+                .HasForeignKey(d => d.SupplierOrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_sod_order");
+        });
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__user__3213E83F7727EE8F");
+
+            entity.ToTable("user");
+
+            entity.HasIndex(e => e.Document, "UQ__user__1D810B12223573D8").IsUnique();
+
+            entity.HasIndex(e => e.Email, "UQ__user__AB6E6164A49167D1").IsUnique();
+
+            entity.HasIndex(e => e.Username, "UQ__user__F3DBC5725F32B706").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.BirthDate).HasColumnName("birth_date");
+            entity.Property(e => e.Document)
+                .HasMaxLength(50)
+                .HasColumnName("document");
+            entity.Property(e => e.Email)
+                .HasMaxLength(255)
+                .HasColumnName("email");
+            entity.Property(e => e.LastName)
+                .HasMaxLength(100)
+                .HasColumnName("last_name");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .HasColumnName("name");
+            entity.Property(e => e.Password).HasColumnName("password");
+            entity.Property(e => e.PhoneNumber)
+                .HasMaxLength(50)
+                .HasColumnName("phone_number");
+            entity.Property(e => e.RolId).HasColumnName("rol_id");
+            entity.Property(e => e.Status)
+                .HasDefaultValue((byte)1)
+                .HasColumnName("status");
+            entity.Property(e => e.Username)
+                .HasMaxLength(100)
+                .HasColumnName("username");
+
+            entity.HasOne(d => d.Rol).WithMany(p => p.Users)
+                .HasForeignKey(d => d.RolId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_user_rol");
+        });
+
+        modelBuilder.Entity<UserAddress>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__user_add__3213E83FBB81A1D1");
+
+            entity.ToTable("user_address");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AddressLine1)
+                .HasMaxLength(255)
+                .HasColumnName("address_line1");
+            entity.Property(e => e.AddressLine2)
+                .HasMaxLength(255)
+                .HasColumnName("address_line2");
+            entity.Property(e => e.City)
+                .HasMaxLength(100)
+                .HasColumnName("city");
+            entity.Property(e => e.CompanyName)
+                .HasMaxLength(100)
+                .HasColumnName("company_name");
+            entity.Property(e => e.Country)
+                .HasMaxLength(100)
+                .HasColumnName("country");
+            entity.Property(e => e.Document)
+                .HasMaxLength(50)
+                .HasColumnName("document");
+            entity.Property(e => e.FirstName)
+                .HasMaxLength(100)
+                .HasColumnName("first_name");
+            entity.Property(e => e.LastName)
+                .HasMaxLength(100)
+                .HasColumnName("last_name");
+            entity.Property(e => e.Phone)
+                .HasMaxLength(50)
+                .HasColumnName("phone");
+            entity.Property(e => e.PostalCode)
+                .HasMaxLength(20)
+                .HasColumnName("postal_code");
+            entity.Property(e => e.State)
+                .HasMaxLength(100)
+                .HasColumnName("state");
+            entity.Property(e => e.Type)
+                .HasMaxLength(50)
+                .HasColumnName("type");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+
+            entity.HasOne(d => d.User).WithMany(p => p.UserAddresses)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_address_user");
+        });
+
+        OnModelCreatingPartial(modelBuilder);
+    }
+
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+}
+</file>
+
+<file path="Models/Movement.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class Movement
+{
+    public int Id { get; set; }
+
+    public string OrderNumber { get; set; } = null!;
+
+    public DateTime? OrderDate { get; set; }
+
+    public DateTime? PaymentDate { get; set; }
+
+    public string Type { get; set; } = null!;
+
+    public string? Note { get; set; }
+
+    public decimal Total { get; set; }
+
+    public int? BuyerId { get; set; }
+
+    public int ResponsibleId { get; set; }
+
+    public int PaymentFormId { get; set; }
+
+    public int? ShippingMethodId { get; set; }
+
+    public byte? Status { get; set; }
+
+    public virtual User? Buyer { get; set; }
+
+    public virtual MovementAddressDetail? MovementAddressDetail { get; set; }
+
+    public virtual ICollection<MovementDetail> MovementDetails { get; set; } = new List<MovementDetail>();
+
+    public virtual PaymentForm PaymentForm { get; set; } = null!;
+
+    public virtual User Responsible { get; set; } = null!;
+
+    public virtual ShippingMethod? ShippingMethod { get; set; }
+}
+</file>
+
+<file path="Models/MovementAddressDetail.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class MovementAddressDetail
+{
+    public int Id { get; set; }
+
+    public int MovementId { get; set; }
+
+    public string? Document { get; set; }
+
+    public string? Name { get; set; }
+
+    public string? LastName { get; set; }
+
+    public string? Email { get; set; }
+
+    public string? PhoneNumber { get; set; }
+
+    public string? CompanyName { get; set; }
+
+    public string Address1 { get; set; } = null!;
+
+    public string? Address2 { get; set; }
+
+    public string City { get; set; } = null!;
+
+    public string State { get; set; } = null!;
+
+    public string Country { get; set; } = null!;
+
+    public string? PostalCode { get; set; }
+
+    public string? Type { get; set; }
+
+    public DateTime? CreatedAt { get; set; }
+
+    public virtual Movement Movement { get; set; } = null!;
+}
+</file>
+
+<file path="Models/MovementDetail.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class MovementDetail
+{
+    public int Id { get; set; }
+
+    public int MovementId { get; set; }
+
+    public int ProductId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public decimal Subtotal { get; set; }
+
+    public virtual Movement Movement { get; set; } = null!;
+
+    public virtual Product Product { get; set; } = null!;
+}
+</file>
+
+<file path="Models/PaymentForm.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class PaymentForm
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public string? Visibility { get; set; }
+
+    public bool? IsActive { get; set; }
+
+    public virtual ICollection<Movement> Movements { get; set; } = new List<Movement>();
+}
+</file>
+
+<file path="Models/Product.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class Product
+{
+    public int Id { get; set; }
+
+    public string Reference { get; set; } = null!;
+
+    public string Name { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public string? ImageUrl { get; set; }
+
+    public decimal PricePurchase { get; set; }
+
+    public decimal PriceSale { get; set; }
+
+    public int? Quantity { get; set; }
+
+    public int? StockMinimum { get; set; }
+
+    public int? StockMaximum { get; set; }
+
+    public int ProductCategoryId { get; set; }
+
+    public int SupplierId { get; set; }
+
+    public int ProductTaxId { get; set; }
+
+    public byte? Status { get; set; }
+
+    public DateTime? CreateAt { get; set; }
+
+    public virtual ICollection<MovementDetail> MovementDetails { get; set; } = new List<MovementDetail>();
+
+    public virtual ProductCategory ProductCategory { get; set; } = null!;
+
+    public virtual ProductTax ProductTax { get; set; } = null!;
+
+    public virtual Supplier Supplier { get; set; } = null!;
+
+    public virtual ICollection<SupplierOrderDetail> SupplierOrderDetails { get; set; } = new List<SupplierOrderDetail>();
+}
+</file>
+
+<file path="Models/ProductCategory.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class ProductCategory
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public string? Icon { get; set; }
+
+    public bool? IsActive { get; set; }
+
+    public int? ParentId { get; set; }
+
+    public virtual ICollection<ProductCategory> InverseParent { get; set; } = new List<ProductCategory>();
+
+    public virtual ProductCategory? Parent { get; set; }
+
+    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
+}
+</file>
+
+<file path="Models/ProductTax.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class ProductTax
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public decimal Percentage { get; set; }
+
+    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
+}
+</file>
+
+<file path="Models/Rol.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class Rol
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public virtual ICollection<User> Users { get; set; } = new List<User>();
+}
+</file>
+
+<file path="Models/ShippingMethod.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class ShippingMethod
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public decimal Price { get; set; }
+
+    public bool? IsActive { get; set; }
+
+    public virtual ICollection<Movement> Movements { get; set; } = new List<Movement>();
+}
+</file>
+
+<file path="Models/Supplier.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class Supplier
+{
+    public int Id { get; set; }
+
+    public string Nit { get; set; } = null!;
+
+    public string Name { get; set; } = null!;
+
+    public string? Email { get; set; }
+
+    public string? Address { get; set; }
+
+    public string? Phone1 { get; set; }
+
+    public string? Phone2 { get; set; }
+
+    public string? Observation { get; set; }
+
+    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
+
+    public virtual ICollection<SupplierOrder> SupplierOrders { get; set; } = new List<SupplierOrder>();
+}
+</file>
+
+<file path="Models/SupplierOrder.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class SupplierOrder
+{
+    public int Id { get; set; }
+
+    public DateTime? DateGeneration { get; set; }
+
+    public string? OrderType { get; set; }
+
+    public string? Observation { get; set; }
+
+    public decimal Total { get; set; }
+
+    public int SupplierId { get; set; }
+
+    public int ResponsibleId { get; set; }
+
+    public byte? Status { get; set; }
+
+    public virtual User Responsible { get; set; } = null!;
+
+    public virtual Supplier Supplier { get; set; } = null!;
+
+    public virtual ICollection<SupplierOrderDetail> SupplierOrderDetails { get; set; } = new List<SupplierOrderDetail>();
+}
+</file>
+
+<file path="Models/SupplierOrderDetail.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class SupplierOrderDetail
+{
+    public int Id { get; set; }
+
+    public int SupplierOrderId { get; set; }
+
+    public int ProductId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public decimal Subtotal { get; set; }
+
+    public virtual Product Product { get; set; } = null!;
+
+    public virtual SupplierOrder SupplierOrder { get; set; } = null!;
+}
+</file>
+
+<file path="Models/User.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class User
+{
+    public int Id { get; set; }
+
+    public string Document { get; set; } = null!;
+
+    public string Name { get; set; } = null!;
+
+    public string LastName { get; set; } = null!;
+
+    public string Username { get; set; } = null!;
+
+    public string Email { get; set; } = null!;
+
+    public string Password { get; set; } = null!;
+
+    public string? PhoneNumber { get; set; }
+
+    public DateTime? BirthDate { get; set; }
+
+    public int RolId { get; set; }
+
+    public byte? Status { get; set; }
+
+    public virtual ICollection<Movement> MovementBuyers { get; set; } = new List<Movement>();
+
+    public virtual ICollection<Movement> MovementResponsibles { get; set; } = new List<Movement>();
+
+    public virtual Rol Rol { get; set; } = null!;
+
+    public virtual ICollection<SupplierOrder> SupplierOrders { get; set; } = new List<SupplierOrder>();
+
+    public virtual ICollection<UserAddress> UserAddresses { get; set; } = new List<UserAddress>();
+}
+</file>
+
+<file path="Models/UserAddress.cs">
+using System;
+using System.Collections.Generic;
+
+namespace NitroLiquor.API.Models;
+
+public partial class UserAddress
+{
+    public int Id { get; set; }
+
+    public int UserId { get; set; }
+
+    public string AddressLine1 { get; set; } = null!;
+
+    public string? AddressLine2 { get; set; }
+
+    public string City { get; set; } = null!;
+
+    public string State { get; set; } = null!;
+
+    public string Country { get; set; } = null!;
+
+    public string? PostalCode { get; set; }
+
+    public string? CompanyName { get; set; }
+
+    public string? Document { get; set; }
+
+    public string? FirstName { get; set; }
+
+    public string? LastName { get; set; }
+
+    public string? Phone { get; set; }
+
+    public string? Type { get; set; }
+
+    public virtual User User { get; set; } = null!;
+}
+</file>
+
+<file path="NitroLiquor.API.csproj">
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<NuGetAudit>false</NuGetAudit>
+	</PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.2.0" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="CloudinaryDotNet" Version="1.29.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.13" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.13">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" Version="2.18.0" />
+  </ItemGroup>
+
+</Project>
+</file>
+
+<file path="NitroLiquor.API.http">
+@NitroLiquor.API_HostAddress = http://localhost:5140
+
+GET {{NitroLiquor.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+</file>
+
+<file path="NitroLiquor.API.slnx">
+<Solution>
+  <Project Path="NitroLiquor.API.csproj" />
+</Solution>
+</file>
+
+<file path="Profiles/MappingProfile.cs">
+using AutoMapper;
+using NitroLiquor.API.DTOs.Categories;
+using NitroLiquor.API.DTOs.Movements;
+using NitroLiquor.API.DTOs.PaymentForms;
+using NitroLiquor.API.DTOs.Products;
+using NitroLiquor.API.DTOs.ProductTaxes;
+using NitroLiquor.API.DTOs.Providers;
+using NitroLiquor.API.DTOs.Roles;
+using NitroLiquor.API.DTOs.UserAddresses;
+using NitroLiquor.API.DTOs.Users;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Profiles
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+            // Creamos un mapa bidireccional entre el Modelo de BD y el DTO
+            CreateMap<ProductCategory, CategoryResponseDTO>().ReverseMap();
+            // Mapeos para Categorías
+            CreateMap<ProductCategory, CategoryResponseDTO>().ReverseMap();
+            CreateMap<CategoryCreateDTO, ProductCategory>();
+            CreateMap<CategoryUpdateDTO, ProductCategory>();
+            // Mapeos para Proveedores
+            CreateMap<Supplier, ProviderResponseDTO>().ReverseMap();
+            CreateMap<ProviderCreateDTO, Supplier>();
+            CreateMap<ProviderUpdateDTO, Supplier>();
+            // Mapeos para Usuarios
+            CreateMap<User, UserResponseDTO>().ReverseMap();
+            CreateMap<UserCreateDTO, User>();
+            CreateMap<UserUpdateDTO, User>();
+            // Mapeos para Productos
+            CreateMap<Product, ProductResponseDTO>().ReverseMap();
+            // Mapeos para ProductTax (Impuestos)
+            CreateMap<ProductTax, ProductTaxResponseDTO>().ReverseMap();
+            CreateMap<ProductTaxCreateDTO, ProductTax>();
+            CreateMap<ProductTaxUpdateDTO, ProductTax>();
+            // Mapeos para UserAddress (Direcciones de clientes)
+            CreateMap<UserAddress, UserAddressResponseDTO>().ReverseMap();
+            CreateMap<UserAddressCreateDTO, UserAddress>();
+            CreateMap<UserAddressUpdateDTO, UserAddress>();
+            //Mapeos para Roles
+            CreateMap<Rol, RoleResponseDTO>();
+            CreateMap<RoleCreateDTO, Rol>();
+            //Mapeos para movimientos
+            CreateMap<MovementCreateDTO, Movement>()
+                .ForMember(dest => dest.MovementDetails, opt => opt.MapFrom(src => src.Details));
+            CreateMap<MovementDetailCreateDTO, MovementDetail>();
+            CreateMap<Movement, MovementResponseDTO>()
+                .ForMember(dest => dest.Details, opt => opt.MapFrom(src => src.MovementDetails));
+            CreateMap<MovementDetail, MovementDetailResponseDTO>()
+                .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.Name));
+            // Mapeos para metodos de pago
+            CreateMap<PaymentForm, PaymentFormResponseDTO>();
+            CreateMap<PaymentFormCreateDTO, PaymentForm>();
+
+            CreateMap<ProductCreateDTO, Product>()
+                .ForMember(dest => dest.ImageUrl, opt => opt.Ignore()); // Lo llenamos manualmente con Cloudinary
+
+            CreateMap<ProductUpdateDTO, Product>()
+                .ForMember(dest => dest.ImageUrl, opt => opt.Ignore());
+
+        }
+    }
+}
+</file>
+
+<file path="Program.cs">
+// 1. Agrega estos nuevos usings para el JWT
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using NitroLiquor.API.Middlewares;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Profiles;
+using NitroLiquor.API.Services;
+using NitroLiquor.API.Services.Interfaces;
+using Scalar.AspNetCore;
+using System.Text;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Configuración de la Base de Datos
+builder.Services.AddDbContext<BusinessManagementNitroContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IImageService, ImageService>();
+builder.Services.AddScoped<IProviderService, ProviderService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+builder.Services.AddScoped<ISaleService, SaleService>();
+builder.Services.AddScoped<ISupplierOrderService, SupplierOrderService>();
+builder.Services.AddScoped<IProductTaxService, ProductTaxService>();
+builder.Services.AddScoped<IUserAddressService, UserAddressService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IMovementService, MovementService>();
+builder.Services.AddScoped<IPaymentFormService, PaymentFormService>();
+builder.Services.AddScoped<ICheckoutService, CheckoutService>();
+builder.Services.AddScoped<IShippingMethodService, ShippingMethodService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+builder.Services.AddAutoMapper(config =>
+{
+    config.AddProfile<MappingProfile>();
+});
+
+
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+
+// 2. CONFIGURACIÓN DE JWT
+var jwtKey = builder.Configuration["Jwt:Key"];
+var jwtIssuer = builder.Configuration["Jwt:Issuer"];
+var jwtAudience = builder.Configuration["Jwt:Audience"];
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtIssuer,
+            ValidAudience = jwtAudience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey!))
+        };
+    });
+
+// (Opcional por ahora) Habilitar Authorization
+builder.Services.AddAuthorization();
+
+
+// Añadir política CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.AllowAnyOrigin() 
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
+var app = builder.Build();
+
+// Middleware global de errores
+app.UseMiddleware<ExceptionMiddleware>();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("Nitro Liquor Store API")
+               .WithTheme(ScalarTheme.DeepSpace)
+               .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });
+}
+
+app.UseHttpsRedirection();
+
+app.UseCors("AllowFrontend");
+
+// 3. ORDEN ESTRICTO DE MIDDLEWARES: Autenticación siempre va ANTES de Autorización
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+</file>
+
+<file path="Properties/launchSettings.json">
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5140",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:7123;http://localhost:5140",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
+</file>
+
+<file path="Services/AuthService.cs">
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using NitroLiquor.API.DTOs.Auth;
+using NitroLiquor.API.Models;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+
+namespace NitroLiquor.API.Services
+{
+    public class AuthService : IAuthService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IConfiguration _configuration;
+
+        public AuthService(BusinessManagementNitroContext context, IConfiguration configuration)
+        {
+            _context = context;
+            _configuration = configuration;
+        }
+
+        public async Task<bool> RegisterAsync(RegisterRequestDTO dto)
+        {
+            // Validar si el correo o documento ya existen
+            var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email || u.Document == dto.Document);
+            if (existingUser != null)
+                throw new Exception("El correo o documento ya se encuentran registrados.");
+
+            var newUser = new User
+            {
+                Document = dto.Document,
+                Name = dto.Name,
+                LastName = dto.LastName,
+                Username = dto.Username,
+                Email = dto.Email,
+                Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+                PhoneNumber = dto.PhoneNumber,
+                RolId = 3, // <-- El ID de tu rol de cliente
+                Status = 1
+            };
+
+            _context.Users.Add(newUser);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<AuthResponseDTO> LoginAsync(LoginRequestDTO request)
+        {
+            // 1. Buscar el usuario en la base de datos (incluyendo su Rol para los permisos)
+            var user = await _context.Users
+                .Include(u => u.Rol)
+                .FirstOrDefaultAsync(u => u.Email == request.Email);
+
+            // 2. Validaciones de existencia y estado
+            if (user == null)
+                return new AuthResponseDTO { Success = false, Message = "Usuario no encontrado." };
+
+            if (user.Status != 1) // Asumiendo que 1 es Activo
+                return new AuthResponseDTO { Success = false, Message = "Usuario inactivo o bloqueado." };
+
+            // 3. Verificar contraseña con BCrypt
+            bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.Password);
+            if (!isPasswordValid)
+                return new AuthResponseDTO { Success = false, Message = "Credenciales incorrectas." };
+
+            // 4. Si todo es correcto, generamos el JWT
+            var token = GenerateJwtToken(user);
+
+            return new AuthResponseDTO
+            {
+                Success = true,
+                Message = "Login exitoso",
+                Token = token
+            };
+        }
+
+        private string GenerateJwtToken(User user)
+        {
+            var jwtSettings = _configuration.GetSection("Jwt");
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            // Los "Claims" son los datos que viajan dentro del token (cifrados)
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new Claim(ClaimTypes.Name, user.Username),
+                new Claim(ClaimTypes.Email, user.Email),
+                new Claim(ClaimTypes.Role, user.Rol.Code) // Vital para proteger rutas más adelante
+            };
+
+            var token = new JwtSecurityToken(
+                issuer: jwtSettings["Issuer"],
+                audience: jwtSettings["Audience"],
+                claims: claims,
+                expires: DateTime.UtcNow.AddHours(8), // El token dura 8 horas
+                signingCredentials: creds
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+    }
+}
+</file>
+
+<file path="Services/CategoryService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Categories;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class CategoryService : ICategoryService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public CategoryService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<CategoryResponseDTO>> GetAllCategoriesAsync()
+        {
+            var categories = await _context.ProductCategories.ToListAsync();
+            return _mapper.Map<IEnumerable<CategoryResponseDTO>>(categories);
+        }
+
+        public async Task<CategoryResponseDTO?> GetCategoryByIdAsync(int id)
+        {
+            var category = await _context.ProductCategories.FindAsync(id);
+            if (category == null) return null;
+            return _mapper.Map<CategoryResponseDTO>(category);
+        }
+
+        public async Task<CategoryResponseDTO> CreateCategoryAsync(CategoryCreateDTO dto)
+        {
+            var category = _mapper.Map<ProductCategory>(dto);
+            _context.ProductCategories.Add(category);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<CategoryResponseDTO>(category);
+        }
+
+        public async Task<bool> UpdateCategoryAsync(int id, CategoryUpdateDTO dto)
+        {
+            var category = await _context.ProductCategories.FindAsync(id);
+            if (category == null) return false;
+
+            // AutoMapper actualiza las propiedades del modelo existente basándose en el DTO
+            _mapper.Map(dto, category);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteCategoryAsync(int id)
+        {
+            var category = await _context.ProductCategories.FindAsync(id);
+            if (category == null) return false;
+
+            _context.ProductCategories.Remove(category);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/CheckoutService.cs">
+using System;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Checkout;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public interface ICheckoutService
+    {
+        Task<int> ProcessCheckoutAsync(int userId, CheckoutRequestDTO request);
+    }
+
+    public class CheckoutService : ICheckoutService
+    {
+        private readonly BusinessManagementNitroContext _context;
+
+        public CheckoutService(BusinessManagementNitroContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<int> ProcessCheckoutAsync(int userId, CheckoutRequestDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                // 1. Crear el Movimiento
+                var movement = new Movement
+                {
+                    OrderNumber = $"ORD-{DateTime.Now:yyyyMMdd}-{Guid.NewGuid().ToString().Substring(0, 6).ToUpper()}",
+                    OrderDate = DateTime.Now,
+                    Type = "VENTA",
+                    Total = request.TotalAmount,
+                    BuyerId = userId,
+                    ResponsibleId = userId,
+                    PaymentFormId = request.PaymentFormId,
+                    ShippingMethodId = request.ShippingMethodId,
+                    Status = 1 // 1 = Pendiente / Activo
+                };
+
+                _context.Movements.Add(movement);
+                await _context.SaveChangesAsync();
+
+                // 2. Crear los Detalles del Movimiento (Productos)
+                foreach (var item in request.Items)
+                {
+                    var detail = new MovementDetail
+                    {
+                        MovementId = movement.Id,
+                        ProductId = item.ProductId,
+                        Quantity = item.Quantity,
+                        Subtotal = item.Subtotal
+                    };
+                    _context.MovementDetails.Add(detail);
+
+                    var product = await _context.Products.FindAsync(item.ProductId);
+                    if (product != null)
+                    {
+                        product.Quantity -= item.Quantity;
+                        _context.Products.Update(product);
+                    }
+                }
+
+                // 3. Crear el Detalle de la Dirección (movement_address_detail)
+                var movementAddress = new MovementAddressDetail
+                {
+                    MovementId = movement.Id,
+                    CreatedAt = DateTime.Now,
+                    Type = "ENVÍO"
+                };
+
+                if (request.AddressOption == "saved" && request.SavedAddressId.HasValue)
+                {
+                    var savedAddress = await _context.UserAddresses
+                        .FirstOrDefaultAsync(a => a.Id == request.SavedAddressId.Value && a.UserId == userId);
+
+                    if (savedAddress == null) throw new Exception("Dirección guardada no encontrada.");
+
+                    movementAddress.Document = savedAddress.Document;
+                    movementAddress.Name = savedAddress.FirstName ?? "N/A";
+                    movementAddress.LastName = savedAddress.LastName ?? "N/A";
+                    movementAddress.PhoneNumber = savedAddress.Phone;
+                    movementAddress.CompanyName = savedAddress.CompanyName;
+                    movementAddress.Address1 = savedAddress.AddressLine1;
+                    movementAddress.Address2 = savedAddress.AddressLine2;
+                    movementAddress.City = savedAddress.City;
+                    movementAddress.State = savedAddress.State;
+                    movementAddress.Country = savedAddress.Country;
+                    movementAddress.PostalCode = savedAddress.PostalCode;
+
+                    var user = await _context.Users.FindAsync(userId);
+                    movementAddress.Email = user?.Email;
+                }
+                else if (request.AddressOption == "new" && request.NewAddressData != null)
+                {
+                    var newAddr = request.NewAddressData;
+                    movementAddress.Document = newAddr.Document;
+                    movementAddress.Name = newAddr.Name;
+                    movementAddress.LastName = newAddr.LastName;
+                    movementAddress.Email = newAddr.Email;
+                    movementAddress.PhoneNumber = newAddr.PhoneNumber;
+                    movementAddress.CompanyName = newAddr.CompanyName;
+                    movementAddress.Address1 = newAddr.AddressLine1;
+                    movementAddress.Address2 = newAddr.AddressLine2;
+                    movementAddress.City = newAddr.City;
+                    movementAddress.State = newAddr.State;
+                    movementAddress.Country = newAddr.Country;
+                    movementAddress.PostalCode = newAddr.PostalCode;
+                }
+                else
+                {
+                    throw new Exception("Datos de dirección de envío inválidos.");
+                }
+
+                _context.MovementAddressDetails.Add(movementAddress);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                // 4. Retornar el ID generado de la orden
+                return movement.Id;
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
+    }
+}
+</file>
+
+<file path="Services/DashboardService.cs">
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Services;
+using System.Globalization;
+
+public class DashboardService : IDashboardService
+{
+    private readonly BusinessManagementNitroContext _context;
+
+    public DashboardService(BusinessManagementNitroContext context)
+    {
+        _context = context;
+    }
+
+    public async Task<DashboardStatsDTO> GetDashboardStatsAsync()
+    {
+        // Calculamos el inicio y fin del mes actual para que SQL lo entienda sin problemas
+        var startOfMonth = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+        var endOfMonth = startOfMonth.AddMonths(1).AddSeconds(-1);
+
+        // 1. Ventas del mes (Usamos rangos de fecha >= y <=, que es amigable para SQL)
+        var monthlySales = await _context.Movements
+            .Where(m => m.Type == "VENTA" &&
+                        m.Status != 5 &&
+                        m.OrderDate >= startOfMonth &&
+                        m.OrderDate <= endOfMonth)
+            .SumAsync(m => m.Total);
+
+        var totalOrders = await _context.Movements
+            .CountAsync(m => m.Type == "VENTA" &&
+                             m.Status != 5 &&
+                             m.OrderDate >= startOfMonth &&
+                             m.OrderDate <= endOfMonth);
+
+        // 2. Día que más venden (Traemos solo las fechas a memoria y luego las agrupamos en C#)
+        var validDates = await _context.Movements
+            .Where(m => m.Type == "VENTA" && m.Status != 5 && m.OrderDate != null)
+            .Select(m => m.OrderDate)
+            .ToListAsync();
+
+        var bestDayGroup = validDates
+            .Where(d => d.HasValue)
+            .GroupBy(d => d.Value.DayOfWeek)
+            .Select(g => new { Day = g.Key, Count = g.Count() })
+            .OrderByDescending(g => g.Count)
+            .FirstOrDefault();
+
+        string bestDayName = bestDayGroup != null
+            ? CultureInfo.GetCultureInfo("es-ES").DateTimeFormat.GetDayName(bestDayGroup.Day)
+            : "Aún no hay datos";
+
+        // 3. Producto más vendido (Top Product)
+        var topProduct = await _context.MovementDetails
+            .Where(md => md.Movement.Type == "VENTA" && md.Movement.Status != 5)
+            .GroupBy(md => new { md.ProductId, md.Product.Name })
+            .Select(g => new { Name = g.Key.Name, TotalSold = g.Sum(md => md.Quantity) })
+            .OrderByDescending(g => g.TotalSold)
+            .FirstOrDefaultAsync();
+
+        // 4. Producto más caro (NOTA: Si tu propiedad se llama PriceSale, cámbiala aquí)
+        var mostExpensive = await _context.Products
+            .OrderByDescending(p => p.PriceSale)
+            .Select(p => new { p.Name, p.PriceSale })
+            .FirstOrDefaultAsync();
+
+        // 5. Alertas de inventario (Stock menor o igual a 5)
+        var lowStock = await _context.Products
+            .Where(p => p.StockMinimum <= p.StockMinimum) // Asumiendo que tu propiedad se llama Stock
+            .OrderBy(p => p.StockMinimum)
+            .Take(6) // Mostramos máximo 6 en la tarjeta
+            .Select(p => new LowStockItemDTO { Name = p.Name, Stock = p.StockMinimum ?? 0 })
+            .ToListAsync();
+
+        // 6. Gráfico de ventas (Últimos 7 días)
+        var sevenDaysAgo = DateTime.Now.Date.AddDays(-6); // Hoy y 6 días atrás = 7 días
+        var recentSales = await _context.Movements
+            .Where(m => m.Type == "VENTA" && m.Status != 5 && m.OrderDate >= sevenDaysAgo)
+            .Select(m => new { m.OrderDate, m.Total })
+            .ToListAsync();
+
+        // Agrupamos en memoria para que SQL no se queje
+        var last7DaysSales = Enumerable.Range(0, 7)
+            .Select(i => sevenDaysAgo.AddDays(i))
+            .Select(date => new DailySaleDTO
+            {
+                Date = date.ToString("dd MMM", new CultureInfo("es-ES")), // Ej: "15 oct"
+                Total = recentSales.Where(s => s.OrderDate.HasValue && s.OrderDate.Value.Date == date.Date).Sum(s => s.Total)
+            }).ToList();
+
+        return new DashboardStatsDTO
+        {
+            MonthlySales = monthlySales,
+            TotalOrdersThisMonth = totalOrders,
+            BestSellingDay = bestDayName != "Aún no hay datos" ? char.ToUpper(bestDayName[0]) + bestDayName.Substring(1) : bestDayName,
+            TopProduct = topProduct != null ? $"{topProduct.Name} ({topProduct.TotalSold} unds)" : "Sin ventas",
+            MostExpensiveProduct = mostExpensive != null ? $"{mostExpensive.Name} (${mostExpensive.PriceSale:N0})" : "Sin productos",
+            LowStockProducts = lowStock,
+            Last7DaysSales = last7DaysSales
+        };
+    }
+}
+</file>
+
+<file path="Services/IAuthService.cs">
+using NitroLiquor.API.DTOs.Auth;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IAuthService
+    {
+        Task<AuthResponseDTO> LoginAsync(LoginRequestDTO request);
+        Task<bool> RegisterAsync(RegisterRequestDTO dto);
+    }
+}
+</file>
+
+<file path="Services/ICategoryService.cs">
+using NitroLiquor.API.DTOs.Categories;
+
+namespace NitroLiquor.API.Services
+{
+    public interface ICategoryService
+    {
+        Task<IEnumerable<CategoryResponseDTO>> GetAllCategoriesAsync();
+        Task<CategoryResponseDTO?> GetCategoryByIdAsync(int id);
+        Task<CategoryResponseDTO> CreateCategoryAsync(CategoryCreateDTO dto);
+        Task<bool> UpdateCategoryAsync(int id, CategoryUpdateDTO dto);
+        Task<bool> DeleteCategoryAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/IDashboardService.cs">
+namespace NitroLiquor.API.Services
+{
+    public interface IDashboardService
+    {
+        Task<DashboardStatsDTO> GetDashboardStatsAsync();
+    }
+}
+</file>
+
+<file path="Services/IImageService.cs">
+namespace NitroLiquor.API.Services
+{
+    public interface IImageService
+    {
+        Task<string> UploadImageAsync(IFormFile file, string folderName);
+    }
+}
+</file>
+
+<file path="Services/IInventoryService.cs">
+using NitroLiquor.API.DTOs.Inventory;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IInventoryService
+    {
+        Task<IEnumerable<SuggestedOrderItemDTO>> GetSuggestedOrderAsync();
+    }
+}
+</file>
+
+<file path="Services/ImageService.cs">
+using CloudinaryDotNet;
+using CloudinaryDotNet.Actions;
+
+namespace NitroLiquor.API.Services
+{
+    public class ImageService : IImageService
+    {
+        private readonly Cloudinary _cloudinary;
+
+        public ImageService(IConfiguration configuration)
+        {
+            // Leemos tus credenciales desde el appsettings.json
+            var account = new Account(
+                configuration["Cloudinary:CloudName"],
+                configuration["Cloudinary:ApiKey"],
+                configuration["Cloudinary:ApiSecret"]
+            );
+
+            _cloudinary = new Cloudinary(account);
+        }
+
+        public async Task<string> UploadImageAsync(IFormFile file, string folderName)
+        {
+            if (file == null || file.Length == 0)
+                return string.Empty;
+
+            using var stream = file.OpenReadStream();
+            var uploadParams = new ImageUploadParams
+            {
+                File = new FileDescription(file.FileName, stream),
+                Folder = folderName, // Carpeta donde se guardará (ej. "Productos")
+                // Transformación opcional para evitar que suban imágenes de 10MB y saturen la app
+                Transformation = new Transformation().Height(800).Width(800).Crop("limit")
+            };
+
+            var uploadResult = await _cloudinary.UploadAsync(uploadParams);
+
+            if (uploadResult.Error != null)
+                throw new Exception(uploadResult.Error.Message);
+
+            // Retornamos la URL pública (https) que nos da Cloudinary
+            return uploadResult.SecureUrl.ToString();
+        }
+    }
+}
+</file>
+
+<file path="Services/IMovementService.cs">
+using NitroLiquor.API.DTOs.Movements;
+
+namespace NitroLiquor.API.Services.Interfaces
+{
+    public interface IMovementService
+    {
+        Task<bool> CreateMovementAsync(MovementCreateDTO dto);
+        Task<IEnumerable<MovementResponseDTO>> GetAllAsync();
+        Task<MovementResponseDTO> GetByIdAsync(int id);
+        Task<IEnumerable<MyOrderResponseDTO>> GetMyOrdersAsync(int userId);
+        Task<bool> UpdateOrderStatusAsync(int orderId, byte newStatus);
+        Task<IEnumerable<MovementResponseDTO>> GetEcommerceOrdersAsync();
+    }
+}
+</file>
+
+<file path="Services/InventoryService.cs">
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Inventory;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class InventoryService : IInventoryService
+    {
+        private readonly BusinessManagementNitroContext _context;
+
+        public InventoryService(BusinessManagementNitroContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IEnumerable<SuggestedOrderItemDTO>> GetSuggestedOrderAsync()
+        {
+            // 1. Buscamos productos cuyo stock actual sea igual o menor al stock mínimo permitido
+            // Usamos ?? 0 para evitar errores si los campos de la BD están vacíos
+            var productsToOrder = await _context.Products
+                .Include(p => p.Supplier)
+                .Where(p => (p.Quantity ?? 0) <= (p.StockMinimum ?? 0))
+                .ToListAsync();
+
+            // 2. Transformamos el resultado y calculamos la cantidad sugerida
+            var suggestedOrder = productsToOrder.Select(p => new SuggestedOrderItemDTO
+            {
+                ProductId = p.Id,
+                ProductName = p.Name,
+                ProviderName = p.Supplier != null ? p.Supplier.Name : "Sin Proveedor",
+
+                // Agregamos ?? 0 para convertir de int? a int de forma segura
+                CurrentStock = p.Quantity ?? 0,
+                MinStock = p.StockMinimum ?? 0,
+                MaxStock = p.StockMaximum ?? 0,
+
+                // Calculamos usando los mismos valores seguros
+                QuantityToOrder = (p.StockMaximum ?? 0) - (p.Quantity ?? 0)
+            }).ToList();
+
+            return suggestedOrder;
+        }
+    }
+}
+</file>
+
+<file path="Services/IPaymentFormService.cs">
+using NitroLiquor.API.DTOs.PaymentForms;
+
+namespace NitroLiquor.API.Services.Interfaces
+{
+    public interface IPaymentFormService
+    {
+        Task<IEnumerable<PaymentFormResponseDTO>> GetAllAsync();
+        Task<PaymentFormResponseDTO> GetByIdAsync(int id);
+        Task<PaymentFormResponseDTO> CreateAsync(PaymentFormCreateDTO dto);
+        Task<bool> UpdateAsync(int id, PaymentFormCreateDTO dto);
+        Task<bool> DeleteAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/IProductService.cs">
+using NitroLiquor.API.DTOs.Products;
+using NitroLiquor.API.Helpers;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IProductService
+    {
+        Task<PagedResponse<ProductResponseDTO>> GetProductsPagedAsync(ProductFilterDTO filter);
+        Task<IEnumerable<ProductResponseDTO>> GetAllProductsAsync();
+        Task<ProductResponseDTO?> GetProductByIdAsync(int id);
+        Task<ProductResponseDTO> CreateProductAsync(ProductCreateDTO dto);
+        Task<bool> UpdateProductAsync(int id, ProductUpdateDTO dto);
+        Task<bool> DeleteProductAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/IProductTaxService.cs">
+using NitroLiquor.API.DTOs.ProductTaxes;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IProductTaxService
+    {
+        Task<IEnumerable<ProductTaxResponseDTO>> GetAllProductTaxesAsync();
+        Task<ProductTaxResponseDTO?> GetProductTaxByIdAsync(int id);
+        Task<ProductTaxResponseDTO> CreateProductTaxAsync(ProductTaxCreateDTO dto);
+        Task<bool> UpdateProductTaxAsync(int id, ProductTaxUpdateDTO dto);
+        Task<bool> DeleteProductTaxAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/IProviderService.cs">
+using NitroLiquor.API.DTOs.Providers;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IProviderService
+    {
+        Task<IEnumerable<ProviderResponseDTO>> GetAllProvidersAsync();
+        Task<ProviderResponseDTO?> GetProviderByIdAsync(int id);
+        Task<ProviderResponseDTO> CreateProviderAsync(ProviderCreateDTO dto);
+        Task<bool> UpdateProviderAsync(int id, ProviderUpdateDTO dto);
+        Task<bool> DeleteProviderAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/IRoleService.cs">
+using NitroLiquor.API.DTOs.Roles;
+
+namespace NitroLiquor.API.Services.Interfaces
+{
+    public interface IRoleService
+    {
+        Task<IEnumerable<RoleResponseDTO>> GetAllRolesAsync();
+        Task<RoleResponseDTO> GetRoleByIdAsync(int id);
+        Task<RoleResponseDTO> CreateRoleAsync(RoleCreateDTO dto);
+        Task<bool> UpdateRoleAsync(int id, RoleCreateDTO dto);
+        Task<bool> DeleteRoleAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/ISaleService.cs">
+using NitroLiquor.API.DTOs.Sales;
+
+namespace NitroLiquor.API.Services
+{
+    public interface ISaleService
+    {
+        Task<bool> ProcessPosSaleAsync(SaleCreateDTO saleDto);
+        Task<bool> ProcessEcommerceOrderAsync(EcommerceOrderCreateDTO orderDto); // Nuevo método
+    }
+}
+</file>
+
+<file path="Services/ISupplierOrderService.cs">
+using NitroLiquor.API.DTOs.SupplierOrders;
+
+namespace NitroLiquor.API.Services
+{
+    public interface ISupplierOrderService
+    {
+        Task<bool> ProcessSupplierOrderAsync(SupplierOrderCreateDTO dto);
+    }
+}
+</file>
+
+<file path="Services/IUserAddressService.cs">
+using NitroLiquor.API.DTOs.UserAddresses;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IUserAddressService
+    {
+        Task<IEnumerable<UserAddressResponseDTO>> GetAddressesByUserIdAsync(int userId);
+        Task<UserAddressResponseDTO?> GetAddressByIdAsync(int id);
+        Task<UserAddressResponseDTO> CreateAddressAsync(UserAddressCreateDTO dto);
+        Task<bool> UpdateAddressAsync(int id, UserAddressUpdateDTO dto);
+        Task<bool> DeleteAddressAsync(int id);
+    }
+}
+</file>
+
+<file path="Services/IUserService.cs">
+using NitroLiquor.API.DTOs.Users;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IUserService
+    {
+        Task<IEnumerable<UserResponseDTO>> GetAllUsersAsync();
+        Task<UserResponseDTO?> GetUserByIdAsync(int id);
+        Task<UserResponseDTO> CreateUserAsync(UserCreateDTO dto);
+        Task<bool> UpdateUserAsync(int id, UserUpdateDTO dto);
+        Task<bool> DeleteUserAsync(int id);
+        Task<bool> UpdateMyProfileAsync(int id, UserUpdateDTO dto);
+    }
+}
+</file>
+
+<file path="Services/MovementService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Movements;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Services.Interfaces;
+// using NitroLiquor.API.DTOs.Checkout; // Descomenta si MyOrderResponseDTO está en la carpeta Checkout
+
+namespace NitroLiquor.API.Services
+{
+    public class MovementService : IMovementService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public MovementService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<bool> CreateMovementAsync(MovementCreateDTO dto)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                var movement = _mapper.Map<Movement>(dto);
+                movement.Status = 4;
+                _context.Movements.Add(movement);
+                await _context.SaveChangesAsync();
+
+                foreach (var detailDto in dto.Details)
+                {
+                    var detail = _mapper.Map<MovementDetail>(detailDto);
+                    detail.MovementId = movement.Id;
+                    _context.MovementDetails.Add(detail);
+
+                    var product = await _context.Products.FindAsync(detail.ProductId);
+                    if (product != null)
+                    {
+                        if (movement.Type == "VENTA")
+                        {
+                            product.Quantity -= detail.Quantity;
+                        }
+                        else
+                        {
+                            product.Quantity += detail.Quantity;
+                        }
+                        _context.Products.Update(product);
+                    }
+                }
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                throw new Exception("Error al procesar el movimiento: " + ex.Message);
+            }
+        }
+
+        public async Task<IEnumerable<MovementResponseDTO>> GetAllAsync()
+        {
+            var movements = await _context.Movements
+                .OrderByDescending(m => m.OrderDate)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<MovementResponseDTO>>(movements);
+        }
+
+        public async Task<MovementResponseDTO> GetByIdAsync(int id)
+        {
+            var movement = await _context.Movements
+                .Include(m => m.MovementDetails)
+                    .ThenInclude(d => d.Product)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (movement == null) throw new Exception("Movimiento no encontrado");
+
+            return _mapper.Map<MovementResponseDTO>(movement);
+        }
+
+        // ====================================================================
+        // NUEVO MÉTODO: HISTORIAL DE PEDIDOS DEL CLIENTE
+        // ====================================================================
+        public async Task<IEnumerable<MyOrderResponseDTO>> GetMyOrdersAsync(int userId)
+        {
+            // Buscamos los movimientos de tipo VENTA donde el comprador sea el usuario logueado
+            return await _context.Movements
+                .Where(m => m.BuyerId == userId && m.Type == "VENTA")
+                .OrderByDescending(m => m.OrderDate) // Los más recientes primero
+                .Select(m => new MyOrderResponseDTO
+                {
+                    Id = m.Id,
+                    OrderNumber = m.OrderNumber,
+                    OrderDate = m.OrderDate,
+                    Total = m.Total,
+                    Status = m.Status,
+                    ItemsCount = m.MovementDetails.Sum(md => md.Quantity) // Sumamos la cantidad de botellas
+                })
+                .ToListAsync();
+        }
+
+        public async Task<bool> UpdateOrderStatusAsync(int orderId, byte newStatus)
+        {
+            var movement = await _context.Movements
+                .Include(m => m.MovementDetails) // Lo incluimos por si vas a manejar cancelaciones y devolver stock
+                .FirstOrDefaultAsync(m => m.Id == orderId);
+
+            if (movement == null) return false;
+
+            // Lógica opcional para devolver el inventario si el pedido se cancela (Estado 5)
+            if (newStatus == 5 && movement.Status != 5)
+            {
+                foreach (var detail in movement.MovementDetails)
+                {
+                    var product = await _context.Products.FindAsync(detail.ProductId);
+                    if (product != null)
+                    {
+                        product.Quantity += detail.Quantity; // Devolvemos las botellas
+                        _context.Products.Update(product);
+                    }
+                }
+            }
+
+            movement.Status = newStatus;
+            _context.Movements.Update(movement);
+
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<IEnumerable<MovementResponseDTO>> GetEcommerceOrdersAsync()
+        {
+            var movements = await _context.Movements
+                // Filtramos: Que sea VENTA y que provenga del E-commerce (ej. tiene un Buyer)
+                .Where(m => m.Type == "VENTA" && m.BuyerId != null)
+                .OrderByDescending(m => m.OrderDate)
+                .ToListAsync();
+
+            return _mapper.Map<IEnumerable<MovementResponseDTO>>(movements);
+        }
+    }
+}
+</file>
+
+<file path="Services/PaymentFormService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.PaymentForms;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Services.Interfaces;
+
+namespace NitroLiquor.API.Services
+{
+    public class PaymentFormService : IPaymentFormService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public PaymentFormService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<PaymentFormResponseDTO>> GetAllAsync()
+        {
+            var forms = await _context.PaymentForms.ToListAsync();
+            return _mapper.Map<IEnumerable<PaymentFormResponseDTO>>(forms);
+        }
+
+        public async Task<PaymentFormResponseDTO> GetByIdAsync(int id)
+        {
+            var form = await _context.PaymentForms.FindAsync(id);
+            if (form == null) throw new Exception("Forma de pago no encontrada");
+            return _mapper.Map<PaymentFormResponseDTO>(form);
+        }
+
+        public async Task<PaymentFormResponseDTO> CreateAsync(PaymentFormCreateDTO dto)
+        {
+            var form = _mapper.Map<PaymentForm>(dto);
+            _context.PaymentForms.Add(form);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<PaymentFormResponseDTO>(form);
+        }
+
+        public async Task<bool> UpdateAsync(int id, PaymentFormCreateDTO dto)
+        {
+            var form = await _context.PaymentForms.FindAsync(id);
+            if (form == null) return false;
+
+            _mapper.Map(dto, form);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var form = await _context.PaymentForms.FindAsync(id);
+            if (form == null) return false;
+
+            _context.PaymentForms.Remove(form);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/ProductService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Products;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Helpers;
+
+namespace NitroLiquor.API.Services
+{
+    public class ProductService : IProductService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+        private readonly IImageService _imageService;
+
+        // Inyectamos el contexto, el mapper y nuestro servicio de Cloudinary
+        public ProductService(BusinessManagementNitroContext context, IMapper mapper, IImageService imageService)
+        {
+            _context = context;
+            _mapper = mapper;
+            _imageService = imageService;
+        }
+
+        public async Task<IEnumerable<ProductResponseDTO>> GetAllProductsAsync()
+        {
+            var products = await _context.Products.ToListAsync();
+            return _mapper.Map<IEnumerable<ProductResponseDTO>>(products);
+        }
+
+        public async Task<ProductResponseDTO?> GetProductByIdAsync(int id)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return null;
+            return _mapper.Map<ProductResponseDTO>(product);
+        }
+
+        public async Task<ProductResponseDTO> CreateProductAsync(ProductCreateDTO dto)
+        {
+            var product = _mapper.Map<Product>(dto);
+
+            // 1. Validaciones de negocio: El stock mínimo no puede ser mayor al máximo
+            if (dto.StockMinimum > dto.StockMaximum)
+                throw new Exception("El stock mínimo no puede ser mayor al stock máximo.");
+
+            // 2. Si viene una imagen, la subimos a Cloudinary
+            if (dto.Image != null)
+            {
+                var imageUrl = await _imageService.UploadImageAsync(dto.Image, "NitroProducts");
+                product.ImageUrl = imageUrl;
+            }
+
+            _context.Products.Add(product);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<ProductResponseDTO>(product);
+        }
+
+        public async Task<bool> UpdateProductAsync(int id, ProductUpdateDTO dto)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return false;
+
+            if (dto.StockMinimum > dto.StockMaximum)
+                throw new Exception("El stock mínimo no puede ser mayor al stock máximo.");
+
+            _mapper.Map(dto, product);
+
+            // Si el usuario subió una imagen nueva, la reemplazamos
+            if (dto.Image != null)
+            {
+                var imageUrl = await _imageService.UploadImageAsync(dto.Image, "NitroProducts");
+                product.ImageUrl = imageUrl;
+            }
+
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteProductAsync(int id)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return false;
+
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        // Añade este método a tu ProductService
+        public async Task<PagedResponse<ProductResponseDTO>> GetProductsPagedAsync(ProductFilterDTO filter)
+        {
+            // 1. Iniciamos la consulta sin ejecutarla todavía
+            var query = _context.Products.AsQueryable();
+
+            // 2. Aplicamos filtros si vienen en la petición
+            if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
+            {
+                query = query.Where(p => p.Name.Contains(filter.SearchTerm));
+            }
+
+            if (filter.CategoryId.HasValue)
+            {
+                query = query.Where(p => p.ProductCategoryId == filter.CategoryId);
+            }
+
+            // 3. Contamos el total de registros que coinciden con los filtros
+            var totalItems = await query.CountAsync();
+
+            // 4. Aplicamos la paginación (Skip y Take) y ejecutamos la consulta
+            var products = await query
+                .Skip((filter.PageNumber - 1) * filter.PageSize)
+                .Take(filter.PageSize)
+                .ToListAsync();
+
+            // 5. Retornamos el objeto formateado
+            return new PagedResponse<ProductResponseDTO>
+            {
+                TotalItems = totalItems,
+                TotalPages = (int)Math.Ceiling(totalItems / (double)filter.PageSize),
+                CurrentPage = filter.PageNumber,
+                Data = _mapper.Map<IEnumerable<ProductResponseDTO>>(products)
+            };
+        }
+    }
+}
+</file>
+
+<file path="Services/ProductTaxService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.ProductTaxes;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class ProductTaxService : IProductTaxService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public ProductTaxService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<ProductTaxResponseDTO>> GetAllProductTaxesAsync()
+        {
+            var taxes = await _context.ProductTaxes.ToListAsync();
+            return _mapper.Map<IEnumerable<ProductTaxResponseDTO>>(taxes);
+        }
+
+        public async Task<ProductTaxResponseDTO?> GetProductTaxByIdAsync(int id)
+        {
+            var tax = await _context.ProductTaxes.FindAsync(id);
+            if (tax == null) return null;
+            return _mapper.Map<ProductTaxResponseDTO>(tax);
+        }
+
+        public async Task<ProductTaxResponseDTO> CreateProductTaxAsync(ProductTaxCreateDTO dto)
+        {
+            var tax = _mapper.Map<ProductTax>(dto);
+            _context.ProductTaxes.Add(tax);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<ProductTaxResponseDTO>(tax);
+        }
+
+        public async Task<bool> UpdateProductTaxAsync(int id, ProductTaxUpdateDTO dto)
+        {
+            var tax = await _context.ProductTaxes.FindAsync(id);
+            if (tax == null) return false;
+
+            _mapper.Map(dto, tax);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteProductTaxAsync(int id)
+        {
+            var tax = await _context.ProductTaxes.FindAsync(id);
+            if (tax == null) return false;
+
+            _context.ProductTaxes.Remove(tax);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/ProviderService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Providers;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class ProviderService : IProviderService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public ProviderService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<ProviderResponseDTO>> GetAllProvidersAsync()
+        {
+            var providers = await _context.Suppliers.ToListAsync();
+            return _mapper.Map<IEnumerable<ProviderResponseDTO>>(providers);
+        }
+
+        public async Task<ProviderResponseDTO?> GetProviderByIdAsync(int id)
+        {
+            var provider = await _context.Suppliers.FindAsync(id);
+            if (provider == null) return null;
+            return _mapper.Map<ProviderResponseDTO>(provider);
+        }
+
+        public async Task<ProviderResponseDTO> CreateProviderAsync(ProviderCreateDTO dto)
+        {
+            var provider = _mapper.Map<Supplier>(dto);
+            _context.Suppliers.Add(provider);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<ProviderResponseDTO>(provider);
+        }
+
+        public async Task<bool> UpdateProviderAsync(int id, ProviderUpdateDTO dto)
+        {
+            var provider = await _context.Suppliers.FindAsync(id);
+            if (provider == null) return false;
+
+            _mapper.Map(dto, provider);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteProviderAsync(int id)
+        {
+            var provider = await _context.Suppliers.FindAsync(id);
+            if (provider == null) return false;
+
+            _context.Suppliers.Remove(provider);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/RoleService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Roles;
+using NitroLiquor.API.Models;
+using NitroLiquor.API.Services.Interfaces;
+
+namespace NitroLiquor.API.Services
+{
+    public class RoleService : IRoleService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public RoleService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<RoleResponseDTO>> GetAllRolesAsync()
+        {
+            var roles = await _context.Rols.ToListAsync(); // Cambia 'Rols' por el DbSet de tu contexto
+            return _mapper.Map<IEnumerable<RoleResponseDTO>>(roles);
+        }
+
+        public async Task<RoleResponseDTO> GetRoleByIdAsync(int id)
+        {
+            var role = await _context.Rols.FindAsync(id);
+            if (role == null) throw new Exception("Rol no encontrado");
+            return _mapper.Map<RoleResponseDTO>(role);
+        }
+
+        public async Task<RoleResponseDTO> CreateRoleAsync(RoleCreateDTO dto)
+        {
+            var role = _mapper.Map<Rol>(dto);
+            _context.Rols.Add(role);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<RoleResponseDTO>(role);
+        }
+
+        public async Task<bool> UpdateRoleAsync(int id, RoleCreateDTO dto)
+        {
+            var role = await _context.Rols.FindAsync(id);
+            if (role == null) return false;
+
+            _mapper.Map(dto, role);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteRoleAsync(int id)
+        {
+            var role = await _context.Rols.FindAsync(id);
+            if (role == null) return false;
+
+            _context.Rols.Remove(role);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/SaleService.cs">
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Sales;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class SaleService : ISaleService
+    {
+        private readonly BusinessManagementNitroContext _context;
+
+        public SaleService(BusinessManagementNitroContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<bool> ProcessPosSaleAsync(SaleCreateDTO saleDto)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                decimal totalAmount = 0;
+
+                // 1. Crear el encabezado del movimiento (Venta)
+                var movement = new Movement
+                {
+                    // Generamos un número de orden único basado en la fecha y hora
+                    OrderNumber = $"POS-{DateTime.Now:yyyyMMddHHmmssfff}",
+                    OrderDate = DateTime.Now,
+                    PaymentDate = DateTime.Now,
+                    Type = "SALE", // Clasificación de la transacción
+                    Note = saleDto.Note,
+                    Total = 0, // Lo calculamos enseguida
+                    BuyerId = saleDto.BuyerId,
+                    ResponsibleId = saleDto.ResponsibleId,
+                    PaymentFormId = saleDto.PaymentFormId,
+                    Status = 2 // 2 = Pagado (Al ser POS, el pago es inmediato)
+                };
+
+                _context.Movements.Add(movement);
+                await _context.SaveChangesAsync();
+
+                // 2. Procesar los detalles y descontar inventario
+                foreach (var detailDto in saleDto.Details)
+                {
+                    var product = await _context.Products.FindAsync(detailDto.ProductId);
+
+                    if (product == null)
+                        throw new Exception($"El producto con ID {detailDto.ProductId} no existe.");
+
+                    // Validar stock usando el operador ?? 0 que aprendimos
+                    if ((product.Quantity ?? 0) < detailDto.Quantity)
+                        throw new Exception($"Stock insuficiente para el producto: {product.Name}. Stock actual: {product.Quantity}");
+
+                    // Descontar inventario
+                    product.Quantity -= detailDto.Quantity;
+
+                    // Calcular subtotal
+                    decimal subtotal = detailDto.Quantity * detailDto.UnitPrice;
+
+                    // Crear el detalle del movimiento
+                    var movementDetail = new MovementDetail
+                    {
+                        MovementId = movement.Id,
+                        ProductId = detailDto.ProductId,
+                        Quantity = detailDto.Quantity,
+                        Subtotal = subtotal // Tu tabla solo pide Subtotal, no UnitPrice
+                    };
+
+                    _context.MovementDetails.Add(movementDetail);
+                    totalAmount += subtotal;
+                }
+
+                // 3. Actualizar el total real de la factura
+                movement.Total = totalAmount;
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync(); // Guardamos definitivamente
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(); // Revertimos todo si falla
+                throw new Exception(ex.Message);
+            }
+        }
+        public async Task<bool> ProcessEcommerceOrderAsync(EcommerceOrderCreateDTO orderDto)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                // 1. NUEVO: Validar que la dirección de envío exista y pertenezca a este cliente
+                var userAddress = await _context.UserAddresses.FindAsync(orderDto.SelectedUserAddressId);
+                if (userAddress == null || userAddress.UserId != orderDto.BuyerId)
+                    throw new Exception("La dirección de envío seleccionada no es válida o no pertenece al usuario.");
+
+                decimal totalAmount = 0;
+
+                // 2. Crear el encabezado del movimiento (ECOMMERCE)
+                var movement = new Movement
+                {
+                    OrderNumber = $"ECO-{DateTime.Now:yyyyMMddHHmmssfff}",
+                    OrderDate = DateTime.Now,
+                    Type = "ECOMMERCE",
+                    Note = orderDto.Note,
+                    Total = 0,
+                    BuyerId = orderDto.BuyerId,
+                    ResponsibleId = 1, // ID del sistema o administrador automático
+                    PaymentFormId = orderDto.PaymentFormId,
+                    ShippingMethodId = orderDto.ShippingMethodId,
+                    Status = 1 // 1 = Pendiente
+                };
+
+                _context.Movements.Add(movement);
+                await _context.SaveChangesAsync(); // Guardamos para obtener el ID del movimiento
+
+                // 3. NUEVO: Crear el "Snapshot" (foto) de la dirección en movement_address_detail
+                var addressSnapshot = new MovementAddressDetail
+                {
+                    MovementId = movement.Id, // Vinculamos la dirección a esta venta exacta
+                    Document = userAddress.Document,
+                    Name = userAddress.FirstName,
+                    LastName = userAddress.LastName,
+                    PhoneNumber = userAddress.Phone,
+                    CompanyName = userAddress.CompanyName,
+                    Address1 = userAddress.AddressLine1,
+                    Address2 = userAddress.AddressLine2,
+                    City = userAddress.City,
+                    State = userAddress.State,
+                    Country = userAddress.Country,
+                    PostalCode = userAddress.PostalCode,
+                    Type = userAddress.Type,
+                    CreatedAt = DateTime.Now
+                };
+
+                _context.MovementAddressDetails.Add(addressSnapshot);
+
+                // 4. Procesar detalles y descontar inventario
+                foreach (var detailDto in orderDto.Details)
+                {
+                    var product = await _context.Products.FindAsync(detailDto.ProductId);
+
+                    if (product == null)
+                        throw new Exception($"El producto con ID {detailDto.ProductId} no existe.");
+
+                    if ((product.Quantity ?? 0) < detailDto.Quantity)
+                        throw new Exception($"Stock insuficiente para el producto: {product.Name}.");
+
+                    product.Quantity -= detailDto.Quantity;
+
+                    decimal subtotal = detailDto.Quantity * detailDto.UnitPrice;
+
+                    var movementDetail = new MovementDetail
+                    {
+                        MovementId = movement.Id,
+                        ProductId = detailDto.ProductId,
+                        Quantity = detailDto.Quantity,
+                        Subtotal = subtotal
+                    };
+
+                    _context.MovementDetails.Add(movementDetail);
+                    totalAmount += subtotal;
+                }
+
+                // 5. Actualizar el total de la factura
+                movement.Total = totalAmount;
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                throw new Exception(ex.Message);
+            }
+        }
+    }
+}
+</file>
+
+<file path="Services/ShippingMethodService.cs">
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.ShippingMethods;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public interface IShippingMethodService
+    {
+        Task<IEnumerable<ShippingMethodResponseDTO>> GetAllAsync();
+        Task<IEnumerable<ShippingMethodResponseDTO>> GetActiveAsync();
+        Task<ShippingMethodResponseDTO?> GetByIdAsync(int id);
+        Task<ShippingMethodResponseDTO> CreateAsync(ShippingMethodCreateDTO dto);
+        Task<bool> UpdateAsync(int id, ShippingMethodUpdateDTO dto);
+        Task<bool> DeleteAsync(int id);
+    }
+
+    public class ShippingMethodService : IShippingMethodService
+    {
+        private readonly BusinessManagementNitroContext _context; // Usa el nombre real de tu DbContext
+
+        public ShippingMethodService(BusinessManagementNitroContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IEnumerable<ShippingMethodResponseDTO>> GetAllAsync()
+        {
+            return await _context.ShippingMethods
+                .Select(sm => new ShippingMethodResponseDTO
+                {
+                    Id = sm.Id,
+                    Name = sm.Name,
+                    Price = sm.Price,
+                    IsActive = sm.IsActive
+                }).ToListAsync();
+        }
+
+        public async Task<IEnumerable<ShippingMethodResponseDTO>> GetActiveAsync()
+        {
+            // Filtra donde is_active sea 1 (true)
+            return await _context.ShippingMethods
+                .Where(sm => sm.IsActive == true)
+                .Select(sm => new ShippingMethodResponseDTO
+                {
+                    Id = sm.Id,
+                    Name = sm.Name,
+                    Price = sm.Price,
+                    IsActive = sm.IsActive
+                }).ToListAsync();
+        }
+
+        public async Task<ShippingMethodResponseDTO?> GetByIdAsync(int id)
+        {
+            var sm = await _context.ShippingMethods.FindAsync(id);
+            if (sm == null) return null;
+
+            return new ShippingMethodResponseDTO
+            {
+                Id = sm.Id,
+                Name = sm.Name,
+                Price = sm.Price,
+                IsActive = sm.IsActive
+            };
+        }
+
+        public async Task<ShippingMethodResponseDTO> CreateAsync(ShippingMethodCreateDTO dto)
+        {
+            var shippingMethod = new ShippingMethod
+            {
+                Name = dto.Name,
+                Price = dto.Price,
+                IsActive = dto.IsActive ?? true // Si envían null, por defecto lo activamos
+            };
+
+            _context.ShippingMethods.Add(shippingMethod);
+            await _context.SaveChangesAsync();
+
+            return new ShippingMethodResponseDTO
+            {
+                Id = shippingMethod.Id,
+                Name = shippingMethod.Name,
+                Price = shippingMethod.Price,
+                IsActive = shippingMethod.IsActive
+            };
+        }
+
+        public async Task<bool> UpdateAsync(int id, ShippingMethodUpdateDTO dto)
+        {
+            var shippingMethod = await _context.ShippingMethods.FindAsync(id);
+            if (shippingMethod == null) return false;
+
+            shippingMethod.Name = dto.Name;
+            shippingMethod.Price = dto.Price;
+            shippingMethod.IsActive = dto.IsActive;
+
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var shippingMethod = await _context.ShippingMethods.FindAsync(id);
+            if (shippingMethod == null) return false;
+
+            _context.ShippingMethods.Remove(shippingMethod);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/SupplierOrderService.cs">
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.SupplierOrders;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class SupplierOrderService : ISupplierOrderService
+    {
+        private readonly BusinessManagementNitroContext _context;
+
+        public SupplierOrderService(BusinessManagementNitroContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<bool> ProcessSupplierOrderAsync(SupplierOrderCreateDTO dto)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                decimal totalAmount = 0;
+
+                // 1. Crear el encabezado de la orden de compra
+                var supplierOrder = new SupplierOrder
+                {
+                    DateGeneration = DateTime.Now,
+                    OrderType = dto.OrderType,
+                    Observation = dto.Observation,
+                    Total = 0, // Se calcula más adelante
+                    SupplierId = dto.SupplierId,
+                    ResponsibleId = dto.ResponsibleId,
+                    // Establecemos Status = 3 (Recibido) porque estamos ingresando el stock inmediatamente
+                    Status = 3
+                };
+
+                _context.SupplierOrders.Add(supplierOrder);
+                await _context.SaveChangesAsync(); // Guardamos para generar el ID
+
+                // 2. Procesar los detalles y sumar al inventario
+                foreach (var detailDto in dto.Details)
+                {
+                    var product = await _context.Products.FindAsync(detailDto.ProductId);
+
+                    if (product == null)
+                        throw new Exception($"El producto con ID {detailDto.ProductId} no existe.");
+
+                    // SUMAR al inventario usando ?? 0 para prevenir errores de nulos
+                    product.Quantity = (product.Quantity ?? 0) + detailDto.Quantity;
+
+                    // Calcular subtotal de este producto
+                    decimal subtotal = detailDto.Quantity * detailDto.UnitCost;
+
+                    // Crear el detalle de la orden
+                    var supplierOrderDetail = new SupplierOrderDetail
+                    {
+                        SupplierOrderId = supplierOrder.Id,
+                        ProductId = detailDto.ProductId,
+                        Quantity = detailDto.Quantity,
+                        Subtotal = subtotal
+                    };
+
+                    _context.SupplierOrderDetails.Add(supplierOrderDetail);
+                    totalAmount += subtotal;
+                }
+
+                // 3. Actualizar el costo total de la orden
+                supplierOrder.Total = totalAmount;
+
+                // 3. Actualizar el costo total de la orden
+                supplierOrder.Total = totalAmount;
+                await _context.SaveChangesAsync();
+
+                // 4. REGISTRO EN EL KARDEX (Tabla Movement)
+                // Es obligatorio para que la compra aparezca en tu historial y cuadre la caja
+                var movement = new Movement
+                {
+                    OrderNumber = $"COMP-{supplierOrder.Id}", // Vinculamos visualmente el ID de la orden
+                    OrderDate = DateTime.Now,
+                    PaymentDate = DateTime.Now,
+                    Type = "COMPRA",
+                    Note = dto.Observation ?? $"Ingreso de mercancía al proveedor {dto.SupplierId}",
+                    Total = totalAmount,
+                    ResponsibleId = dto.ResponsibleId,
+                    PaymentFormId = 1, // Asignamos Efectivo por defecto o puedes agregarlo al DTO luego
+                    Status = 1,
+                    MovementDetails = new List<MovementDetail>()
+                };
+
+                foreach (var detailDto in dto.Details)
+                {
+                    movement.MovementDetails.Add(new MovementDetail
+                    {
+                        ProductId = detailDto.ProductId,
+                        Quantity = detailDto.Quantity,
+                        Subtotal = detailDto.Quantity * detailDto.UnitCost
+                    });
+                }
+
+                _context.Movements.Add(movement);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync(); // Confirmamos los cambios
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(); // Revertimos si hay algún fallo
+                throw new Exception(ex.Message);
+            }
+        }
+    }
+}
+</file>
+
+<file path="Services/UserAddressService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.UserAddresses;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class UserAddressService : IUserAddressService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public UserAddressService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<UserAddressResponseDTO>> GetAddressesByUserIdAsync(int userId)
+        {
+            // Filtramos solo las direcciones que le pertenecen al cliente
+            var addresses = await _context.UserAddresses
+                                          .Where(a => a.UserId == userId)
+                                          .ToListAsync();
+
+            return _mapper.Map<IEnumerable<UserAddressResponseDTO>>(addresses);
+        }
+
+        public async Task<UserAddressResponseDTO?> GetAddressByIdAsync(int id)
+        {
+            var address = await _context.UserAddresses.FindAsync(id);
+            if (address == null) return null;
+            return _mapper.Map<UserAddressResponseDTO>(address);
+        }
+
+        public async Task<UserAddressResponseDTO> CreateAddressAsync(UserAddressCreateDTO dto)
+        {
+            var address = _mapper.Map<UserAddress>(dto);
+            _context.UserAddresses.Add(address);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<UserAddressResponseDTO>(address);
+        }
+
+        public async Task<bool> UpdateAddressAsync(int id, UserAddressUpdateDTO dto)
+        {
+            var address = await _context.UserAddresses.FindAsync(id);
+            if (address == null) return false;
+
+            _mapper.Map(dto, address);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteAddressAsync(int id)
+        {
+            var address = await _context.UserAddresses.FindAsync(id);
+            if (address == null) return false;
+
+            _context.UserAddresses.Remove(address);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Services/UserService.cs">
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using NitroLiquor.API.DTOs.Users;
+using NitroLiquor.API.Models;
+
+namespace NitroLiquor.API.Services
+{
+    public class UserService : IUserService
+    {
+        private readonly BusinessManagementNitroContext _context;
+        private readonly IMapper _mapper;
+
+        public UserService(BusinessManagementNitroContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<bool> UpdateMyProfileAsync(int id, UserUpdateDTO dto)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null) return false;
+
+            // Actualizamos manualmente SOLO lo permitido (evitamos que AutoMapper meta un RolId = 0)
+            user.Document = dto.Document ?? user.Document;
+            user.Name = dto.Name ?? user.Name;
+            user.LastName = dto.LastName ?? user.LastName;
+            user.Username = dto.Username ?? user.Username;
+            user.Email = dto.Email ?? user.Email;
+            user.PhoneNumber = dto.PhoneNumber ?? user.PhoneNumber;
+
+            if (dto.BirthDate != default)
+            {
+                user.BirthDate = dto.BirthDate;
+            }
+
+            // Si escribió una contraseña nueva, se encripta y se guarda
+            if (!string.IsNullOrEmpty(dto.Password))
+            {
+                user.Password = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+            }
+
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<IEnumerable<UserResponseDTO>> GetAllUsersAsync()
+        {
+            var users = await _context.Users.ToListAsync();
+            return _mapper.Map<IEnumerable<UserResponseDTO>>(users);
+        }
+
+        public async Task<UserResponseDTO?> GetUserByIdAsync(int id)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null) return null;
+            return _mapper.Map<UserResponseDTO>(user);
+        }
+
+        public async Task<UserResponseDTO> CreateUserAsync(UserCreateDTO dto)
+        {
+            var user = _mapper.Map<User>(dto);
+
+            // LA MAGIA: Encriptamos la contraseña antes de guardarla
+            user.Password = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<UserResponseDTO>(user);
+        }
+
+        public async Task<bool> UpdateUserAsync(int id, UserUpdateDTO dto)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null) return false;
+
+            // Actualizamos los datos básicos (AutoMapper ignora lo que no está en el DTO, como el Password)
+            _mapper.Map(dto, user);
+
+            if (dto.RolId > 0)
+            {
+                user.RolId = dto.RolId;
+            }
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteUserAsync(int id)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null) return false;
+
+            // En un sistema real de inventarios, no solemos hacer DELETE físico, 
+            // sino que cambiamos el Status = 0 (Borrado lógico), pero por ahora lo haremos físico.
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
+</file>
+
+</files>
